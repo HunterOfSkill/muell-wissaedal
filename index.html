@@ -46,23 +46,28 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .go:active{transform:translateY(2px);box-shadow:0 2px 0 #b8520a}
 
 /* Animation */
-.truck{animation:drive 9s ease-in-out infinite}
+.truck{animation:drive 10s ease-in-out infinite}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
-.bin{animation:lift 9s ease-in-out infinite}
-.tip{transform-box:view-box;transform-origin:481px 262px;animation:tip 9s ease-in-out infinite}
-.lifter{opacity:0;animation:lifter 9s ease-in-out infinite}
-@keyframes lifter{0%,35%{opacity:0}37%,58%{opacity:1}60%,100%{opacity:0}}
+.bin{animation:lift 10s ease-in-out infinite}
+.tip{transform-box:view-box;transform-origin:481px 262px;animation:tip 10s ease-in-out infinite}
+.lifter{opacity:0;animation:lifter 10s ease-in-out infinite}
+@keyframes lifter{0%,35%{opacity:0}37%,63%{opacity:1}65%,100%{opacity:0}}
 .stars,.moonbite{display:none}
 :root[data-theme=dark] .stars,:root[data-theme=dark] .moonbite{display:inline}
 :root[data-theme=dark] .sonne{display:none}
 :root[data-theme=dark] .cloud{opacity:.25}
 .cloud{animation:float 40s linear infinite}
-@keyframes drive{0%{transform:translateX(-700px)}30%,64%{transform:translateX(250px)}100%{transform:translateX(1150px)}}
-@keyframes lift{0%,33%{transform:translate(0,0)}37%{transform:translate(6px,0)}42%,56%{transform:translate(6px,-16px)}60%,100%{transform:translate(0,0)}}
-@keyframes tip{0%,42%{transform:rotate(0)}47%,51%{transform:rotate(125deg)}56%,100%{transform:rotate(0)}}
+@keyframes drive{0%{transform:translateX(-700px)}30%,68%{transform:translateX(250px)}100%{transform:translateX(1150px)}}
+@keyframes lift{0%,33%{transform:translate(0,0)}37%{transform:translate(6px,0)}42%,61%{transform:translate(6px,-16px)}65%,100%{transform:translate(0,0)}}
+@keyframes tip{0%,42%{transform:rotate(0)}47%{transform:rotate(125deg)}49%{transform:rotate(117deg)}51%{transform:rotate(129deg)}53%{transform:rotate(119deg)}55%,56%{transform:rotate(125deg)}61%,100%{transform:rotate(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* Müll fällt aus der gekippten Tonne in die Schüttung */
+.m{opacity:0;transform-box:fill-box;transform-origin:center}
+.m.r{animation:fallR 10s linear infinite}.m.l{animation:fallL 10s linear infinite}
+@keyframes fallR{0%,46.4%{opacity:0;transform:translate(0,0) rotate(0)}46.5%{opacity:1;transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}51%{opacity:1;transform:translate(1px,46px) rotate(230deg)}51.1%,100%{opacity:0;transform:translate(1px,46px) rotate(230deg)}}
+@keyframes fallL{0%,46.4%{opacity:0;transform:translate(0,0) rotate(0)}46.5%{opacity:1;transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}51%{opacity:1;transform:translate(-5px,46px) rotate(-250deg)}51.1%,100%{opacity:0;transform:translate(-5px,46px) rotate(-250deg)}}
 @keyframes float{from{transform:translateX(-200px)}to{transform:translateX(1100px)}}
-@media (prefers-reduced-motion:reduce){.truck,.bin,.tip,.wheel,.cloud,.lifter{animation:none}.truck{transform:translateX(250px)}}
+@media (prefers-reduced-motion:reduce){.truck,.bin,.tip,.wheel,.cloud,.lifter,.m{animation:none}.truck{transform:translateX(250px)}}
 
 /* Inhalt */
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
@@ -199,6 +204,18 @@ h2{font-size:clamp(32px,6vw,44px)}
     <g fill="#222"><circle class="wheel" cx="300" cy="384" r="26"/><circle class="wheel" cx="460" cy="384" r="26"/><circle class="wheel" cx="590" cy="384" r="26"/></g>
     <g fill="#bbb"><circle cx="300" cy="384" r="10"/><circle cx="460" cy="384" r="10"/><circle cx="590" cy="384" r="10"/></g>
     <circle cx="300" cy="384" r="4" fill="#666"/><circle cx="460" cy="384" r="4" fill="#666"/><circle cx="590" cy="384" r="4" fill="#666"/>
+   </g>
+   <!-- Müll, der aus der Tonne in die Schüttung fällt -->
+   <clipPath id="trichter"><rect width="900" height="256"/></clipPath>
+   <g clip-path="url(#trichter)">
+    <g class="m r" style="animation-delay:0s"><g transform="translate(500.4 232.2) scale(1.4)"><path d="M-5-1-2-5 3-4 5 0 3 4-1 5-5 3z" fill="#f6f3ea" stroke="#a9a293" stroke-width=".8" stroke-linejoin="round"/><path d="M-2-2 1 0-1 3M1-3 3 1" fill="none" stroke="#a9a293" stroke-width=".6"/></g></g>
+    <g class="m l" style="animation-delay:.08s"><g transform="translate(497.0 237.1) scale(1.4)"><path d="M0 5-6-2Q-3-1-1 0Q-1-5 2-7Q2-2 1 1Q4-1 7 0Q3 2 1 5z" fill="#f4d03f" stroke="#b8961c" stroke-width=".6" stroke-linejoin="round"/><path d="M-1 5h2v2h-2z" fill="#6b4a1e"/></g></g>
+    <g class="m l" style="animation-delay:.16s"><g transform="translate(503.8 227.2) scale(1.4)"><rect x="-3.5" y="-5.5" width="7" height="11" rx="1.4" fill="#d6332f"/><rect x="-3.5" y="-5.5" width="7" height="2.2" rx=".9" fill="#c9ced6"/><rect x="-1.8" y="-2" width="1.3" height="6" fill="#fff" opacity=".55"/></g></g>
+    <g class="m r" style="animation-delay:.26s"><g transform="translate(493.5 242.0) scale(1.4)"><path d="M-5 5Q-7-1-2-3L-1-5 0-3 1-5 2-3Q7-1 5 5z" fill="#6c7280"/><path d="M-3 1Q0 3 3 1" fill="none" stroke="#9aa0ac" stroke-width=".7"/></g></g>
+    <g class="m l" style="animation-delay:.34s"><g transform="translate(507.2 222.3) scale(1.4)"><path d="M-1.5-8h3v3l1.8 2.2V7h-6.6V-2.8L-1.5-5z" fill="#2e8b57"/><rect x="-1.8" y="-9.5" width="3.6" height="2" rx=".5" fill="#1d5c39"/><rect x="-3.3" y="0" width="6.6" height="3" fill="#f2efe2"/></g></g>
+    <g class="m l" style="animation-delay:.44s"><g transform="translate(510.7 217.4) scale(1.4)"><ellipse cy="-4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M-2-3.5Q-.6 0-2 3.5h4Q.6 0 2-3.5z" fill="#f3e6b8"/><ellipse cy="4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M0-5.6V-8" stroke="#5b3a1a" stroke-width="1.1" stroke-linecap="round"/></g></g>
+    <g class="m r" style="animation-delay:.56s"><g transform="translate(501.5 230.5) scale(1.4)"><path d="M-5-4 4-5 5 3-4 4z" fill="#e4e1d8" stroke="#a9a293" stroke-width=".6"/><path d="M-3-2h5M-3 0h6M-3 2h4" stroke="#8d877a" stroke-width=".7"/></g></g>
+    <g class="m r" style="animation-delay:.66s"><g transform="translate(498.1 235.4) scale(1.4)"><path d="M-4-4h8l-1.2 8h-5.6z" fill="#fbfbfb" stroke="#b9c0cc" stroke-width=".6"/><rect x="-4.6" y="-5.2" width="9.2" height="1.6" rx=".6" fill="#9ec5e8"/><path d="M-3-1h6" stroke="#e85d75" stroke-width="1.2"/></g></g>
    </g>
   </svg>
  </div>
