@@ -52,6 +52,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .tip{transform-box:view-box;transform-origin:481px 262px;animation:tip 9s ease-in-out infinite}
 .lifter{opacity:0;animation:lifter 9s ease-in-out infinite}
 @keyframes lifter{0%,35%{opacity:0}37%,58%{opacity:1}60%,100%{opacity:0}}
+.stars,.moonbite{display:none}
+:root[data-theme=dark] .stars,:root[data-theme=dark] .moonbite{display:inline}
+:root[data-theme=dark] .sonne{display:none}
+:root[data-theme=dark] .cloud{opacity:.25}
 .cloud{animation:float 40s linear infinite}
 @keyframes drive{0%{transform:translateX(-700px)}30%,64%{transform:translateX(250px)}100%{transform:translateX(1150px)}}
 @keyframes lift{0%,33%{transform:translate(0,0)}37%{transform:translate(6px,0)}42%,56%{transform:translate(6px,-16px)}60%,100%{transform:translate(0,0)}}
@@ -142,7 +146,10 @@ h2{font-size:clamp(32px,6vw,44px)}
  </div>
  <div class="scene" aria-hidden="true">
   <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
-   <circle cx="760" cy="70" r="38" fill="var(--sun)"/>
+<g class="stars" fill="#fff"><circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="90" r="1.2"/><circle cx="230" cy="30" r="1.8"/><circle cx="320" cy="70" r="1.2"/><circle cx="390" cy="20" r="1.5"/><circle cx="470" cy="60" r="1.1"/><circle cx="540" cy="35" r="1.7"/><circle cx="620" cy="95" r="1.2"/><circle cx="690" cy="25" r="1.4"/><circle cx="840" cy="50" r="1.6"/><circle cx="880" cy="110" r="1.1"/><circle cx="20" cy="120" r="1.2"/><circle cx="280" cy="130" r="1"/><circle cx="600" cy="140" r="1.1"/></g>
+   <mask id="mondmaske"><rect width="900" height="420" fill="#fff"/><circle cx="654" cy="71" r="30" fill="#000"/></mask>
+   <circle class="sonne" cx="640" cy="80" r="34" fill="#ffd23f"/>
+   <circle class="moonbite" cx="640" cy="80" r="34" fill="#f4f1e0" mask="url(#mondmaske)"/>
    <g class="cloud" fill="#fff" opacity=".85"><ellipse cx="120" cy="60" rx="60" ry="20"/><ellipse cx="150" cy="46" rx="36" ry="22"/></g>
    <g class="cloud" fill="#fff" opacity=".6" style="animation-delay:-22s"><ellipse cx="420" cy="100" rx="50" ry="16"/><ellipse cx="445" cy="88" rx="30" ry="18"/></g>
    <path d="M0 250 Q220 220 450 245 T900 235 V320 H0z" fill="var(--grass)" opacity=".6"/>
@@ -355,6 +362,26 @@ document.getElementById('toCal').addEventListener('click',()=>document.getElemen
 const upNext=ORDER.map(nextOf).filter(Boolean).sort((a,b)=>a-b)[0];
 if(upNext&&upNext.getMonth()===cur.getMonth()&&upNext.getFullYear()===cur.getFullYear())sel=key(upNext);
 renderNext();renderLegend();renderCal();
+
+/* Tag hell, abends/nachts dunkel – nach Sonnenauf- und -untergang in Wiesental */
+function sonne(d){
+ const rad=Math.PI/180,lat=49.25,lon=8.52;
+ const J=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+2440587.5;
+ const n=Math.ceil(J-2451545+0.0008),Js=n-lon/360;
+ const M=(357.5291+0.98560028*Js)%360;
+ const C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
+ const L=(M+C+282.9372)%360;
+ const Jt=2451545+Js+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad);
+ const dec=Math.asin(Math.sin(L*rad)*Math.sin(23.44*rad));
+ const w=Math.acos((Math.sin(-0.833*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)))/rad;
+ const t=j=>new Date((j-2440587.5)*864e5);
+ return {auf:t(Jt-w/360),unter:t(Jt+w/360)};
+}
+function tagNacht(){
+ const now=new Date(),{auf,unter}=sonne(now);
+ document.documentElement.dataset.theme=(now>=auf&&now<unter)?'light':'dark';
+}
+tagNacht();setInterval(tagNacht,60000);
 }
 </script>
 </body>
