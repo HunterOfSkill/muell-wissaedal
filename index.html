@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Müll Wissädal</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Müll Wissädal">
+<meta name="theme-color" content="#7cc7f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: fröhlich, nachbarschaftlich, kurpfälzisch
+IDEA: ein Wimmelbild-Bilderbuch der eigenen Straße + Kühlschrank-Abfuhrkalender
+PICTURE: Wohnstraße mit Häusern, Müllauto fährt vor und leert eine Tonne
+COLOUR and TYPE: Himmelblau, Ziegelrot, Asphaltgrau; Tonnen in Blau/Grün/Schwarz; Baloo 2 + Nunito
+LAYOUT: Startbild bildschirmfüllend, darunter Nächste-Leerung-Karten und Monatskalender
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#10172a);--ink:light-dark(#1d2433,#eef2fb);--soft:light-dark(#5b6476,#a9b3c8);
+--card:light-dark(#ffffff,#18213a);--line:light-dark(#e8e1d2,#2a3554);
+--sky1:light-dark(#7cc7f2,#0b1430);--sky2:light-dark(#d8f1ff,#253a6b);
+--grass:light-dark(#8fd06b,#2f5a3a);--road:light-dark(#596173,#2c3242);--walk:light-dark(#d9d4c7,#5a5f6c);
+--win:light-dark(#cfeaff,#ffd66b);--sun:light-dark(#ffd23f,#f4f1e0);
+--blue:#1f6fe0;--green:#22a04b;--black:#26282e;--accent:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Startbildschirm */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto auto;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 70%)}
+.hero-top{position:relative;z-index:2;align-self:center;text-align:center;padding:clamp(28px,7vh,64px) 16px 0}
+.hero h1{font-size:clamp(48px,13vw,104px);font-weight:800;color:#fff;letter-spacing:.5px;
+ text-shadow:0 4px 0 #1d4f8f,0 8px 18px rgba(0,0,0,.25)}
+.hero p{margin:.3em 0 0;color:#fff;font-weight:800;font-size:17px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.scene{position:relative;z-index:1;align-self:end;width:100%;height:min(62vh,520px,75vw)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero-foot{position:relative;z-index:2;background:var(--road);padding:14px 16px 22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.pill{background:var(--card);border-radius:999px;padding:10px 18px;font-weight:800;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.go{background:var(--accent);color:#fff;border:0;border-radius:999px;min-height:48px;padding:10px 22px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #b8520a}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #b8520a}
+
+/* Animation */
+.truck{animation:drive 9s ease-in-out infinite}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+.bin{animation:lift 9s ease-in-out infinite}
+.tip{transform-box:view-box;transform-origin:481px 262px;animation:tip 9s ease-in-out infinite}
+.lifter{opacity:0;animation:lifter 9s ease-in-out infinite}
+@keyframes lifter{0%,35%{opacity:0}37%,58%{opacity:1}60%,100%{opacity:0}}
+.cloud{animation:float 40s linear infinite}
+@keyframes drive{0%{transform:translateX(-700px)}30%,64%{transform:translateX(250px)}100%{transform:translateX(1150px)}}
+@keyframes lift{0%,33%{transform:translate(0,0)}37%{transform:translate(6px,0)}42%,56%{transform:translate(6px,-16px)}60%,100%{transform:translate(0,0)}}
+@keyframes tip{0%,42%{transform:rotate(0)}47%,51%{transform:rotate(125deg)}56%,100%{transform:rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{from{transform:translateX(-200px)}to{transform:translateX(1100px)}}
+@media (prefers-reduced-motion:reduce){.truck,.bin,.tip,.wheel,.cloud,.lifter{animation:none}.truck{transform:translateX(250px)}}
+
+/* Inhalt */
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.nc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center}
+.nc svg{flex:none;width:44px;height:56px}
+.nc b{display:block;font-family:"Baloo 2";font-size:20px;line-height:1.1}
+.nc small{color:var(--soft);font-weight:700;font-size:14px}
+.nc .when{display:inline-block;margin-top:4px;font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--bg)}
+.nc .when.soon{background:var(--accent);color:#fff}
+h2{font-size:clamp(32px,6vw,44px)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 12px}
+.cal-head h3{font-size:clamp(20px,4.5vw,30px);text-align:center;flex:1}
+.nav:disabled{opacity:.3;cursor:default}
+.nav{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px}
+.tog[aria-pressed=false]{opacity:.4}
+.tog svg{width:22px;height:28px}
+.day.alt{background:light-dark(#f3ecdf,#141b31)}
+.day.we.alt{background:transparent}
+.mlab{position:absolute;top:-1px;left:50%;transform:translate(-50%,-55%);background:var(--accent);color:#fff;font-size:11px;line-height:1;padding:3px 6px;border-radius:999px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{text-align:center;font-weight:800;color:var(--soft);font-size:13px;padding-bottom:2px}
+.day{position:relative;aspect-ratio:1/1.15;border-radius:14px;background:var(--card);border:2px solid var(--line);padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-weight:800;font-size:15px}
+.day.out{visibility:hidden}
+.day.past{opacity:.35}
+.day.we{background:transparent}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.day.has{cursor:pointer}
+.day.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.bins{display:flex;gap:1px;justify-content:center;flex-wrap:wrap}
+.bins svg{width:clamp(16px,4.6vw,30px);height:auto}
+.day .warn{position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.detail{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;min-height:64px}
+.detail h4{margin:0 0 8px;font-family:"Baloo 2";font-size:20px}
+.row{display:flex;align-items:center;gap:12px;padding:6px 0}
+.row svg{width:30px;height:38px;flex:none}
+.row span{color:var(--soft);font-size:14px;display:block}
+.list{margin-top:18px;columns:2 260px;column-gap:24px;padding:0;list-style:none}
+.list li{break-inside:avoid;display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.list svg{width:20px;height:26px;flex:none}
+.list time{font-weight:800;white-space:nowrap;min-width:6.5em}
+.note{margin-top:26px;font-size:14px;color:var(--soft)}
+.note a{color:inherit;font-weight:800}
+@media(max-width:600px){.next{grid-template-columns:1fr}.day{border-radius:10px;font-size:13px;padding:3px 1px}.grid{gap:4px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="tonne" viewBox="0 0 40 52">
+   <rect x="2" y="3" width="36" height="8" rx="3" fill="currentColor"/>
+   <rect x="2" y="3" width="36" height="3" rx="1.5" fill="#fff" opacity=".25"/>
+   <path d="M5 11h30l-3 35H8z" fill="currentColor"/>
+   <path d="M5 11h30l-.4 4H5.4z" fill="#000" opacity=".25"/>
+   <path d="M10 18v22M20 18v22M30 18v22" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M9 11h4l-2.6 35H8z" fill="#fff" opacity=".18"/>
+   <circle cx="11" cy="47" r="4" fill="#1a1a1a"/><circle cx="29" cy="47" r="4" fill="#1a1a1a"/>
+   <circle cx="11" cy="47" r="1.5" fill="#999"/><circle cx="29" cy="47" r="1.5" fill="#999"/>
+  </symbol>
+  <g id="haus">
+   <rect x="0" y="60" width="120" height="110" style="fill:var(--wall)"/>
+   <rect x="0" y="60" width="14" height="110" fill="#000" opacity=".08"/>
+   <path d="M-10 64 60 8l70 56z" style="fill:var(--roof)"/>
+   <path d="M-10 64 60 8l6 5-66 51z" fill="#fff" opacity=".18"/>
+   <rect x="82" y="16" width="14" height="30" style="fill:var(--roof)"/>
+   <rect x="16" y="80" width="30" height="30" rx="3" style="fill:var(--win)" stroke="#fff" stroke-width="4"/>
+   <rect x="74" y="80" width="30" height="30" rx="3" style="fill:var(--win)" stroke="#fff" stroke-width="4"/>
+   <rect x="46" y="122" width="28" height="48" rx="3" fill="#7a4a2a"/>
+   <circle cx="68" cy="148" r="2.4" fill="#ffd23f"/>
+  </g>
+ </defs>
+</svg>
+
+<header class="hero" id="start">
+ <div class="hero-top">
+  <h1>Müll Wissädal</h1>
+  <p>Wiesental · 68753 Waghäusel</p>
+ </div>
+ <div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
+   <circle cx="760" cy="70" r="38" fill="var(--sun)"/>
+   <g class="cloud" fill="#fff" opacity=".85"><ellipse cx="120" cy="60" rx="60" ry="20"/><ellipse cx="150" cy="46" rx="36" ry="22"/></g>
+   <g class="cloud" fill="#fff" opacity=".6" style="animation-delay:-22s"><ellipse cx="420" cy="100" rx="50" ry="16"/><ellipse cx="445" cy="88" rx="30" ry="18"/></g>
+   <path d="M0 250 Q220 220 450 245 T900 235 V320 H0z" fill="var(--grass)" opacity=".6"/>
+   <!-- Häuser -->
+   <use href="#haus" transform="translate(40 120) scale(.95)" style="--wall:#f6c89f;--roof:#c8492e"/>
+   <use href="#haus" transform="translate(210 100) scale(1.1)" style="--wall:#fff1c9;--roof:#8e3b2c"/>
+   <use href="#haus" transform="translate(400 112) scale(1.02)" style="--wall:#cfe7d6;--roof:#b84a2e"/>
+   <use href="#haus" transform="translate(580 126) scale(.92)" style="--wall:#f3d0d6;--roof:#9c3d2b"/>
+   <use href="#haus" transform="translate(745 116) scale(1)" style="--wall:#e2dcf3;--roof:#c25a33"/>
+   <!-- Bäume -->
+   <g><rect x="186" y="230" width="8" height="58" fill="#7a4a2a"/><circle cx="190" cy="222" r="24" fill="#3f9a4a"/><circle cx="180" cy="230" r="14" fill="#5fb85c"/></g>
+   <g><rect x="551" y="236" width="8" height="52" fill="#7a4a2a"/><circle cx="555" cy="228" r="22" fill="#3f9a4a"/><circle cx="546" cy="236" r="13" fill="#5fb85c"/></g>
+   <!-- Zäune / Hecken -->
+   <rect x="0" y="282" width="900" height="10" fill="#4c9a43"/>
+   <!-- Gehweg + Straße -->
+   <rect x="0" y="290" width="900" height="34" fill="var(--walk)"/>
+   <rect x="0" y="322" width="900" height="6" fill="#bfb8a8"/>
+   <rect x="0" y="328" width="900" height="92" fill="var(--road)"/>
+   <g fill="#fff" opacity=".7"><rect x="20" y="372" width="60" height="6" rx="3"/><rect x="150" y="372" width="60" height="6" rx="3"/><rect x="280" y="372" width="60" height="6" rx="3"/><rect x="410" y="372" width="60" height="6" rx="3"/><rect x="540" y="372" width="60" height="6" rx="3"/><rect x="670" y="372" width="60" height="6" rx="3"/><rect x="800" y="372" width="60" height="6" rx="3"/></g>
+   <!-- Tonnen am Gehweg -->
+   <use href="#tonne" x="105" y="270" width="34" height="44" style="color:var(--blue)"/>
+   <use href="#tonne" x="300" y="270" width="34" height="44" style="color:var(--green)"/>
+   <!-- abgeholte Tonne vor dem mittleren Haus -->
+   <g class="bin"><g class="tip"><use href="#tonne" x="440" y="262" width="40" height="52" style="color:var(--black)"/><g class="lifter"><rect x="478" y="266" width="12" height="40" rx="3" fill="#8a909c"/><rect x="476" y="270" width="8" height="6" rx="2" fill="#5a5f6c"/><rect x="476" y="294" width="8" height="6" rx="2" fill="#5a5f6c"/></g></g></g>
+   <!-- Müllauto -->
+   <g class="truck">
+    <ellipse cx="420" cy="404" rx="190" ry="10" fill="#000" opacity=".25"/>
+    <rect x="248" y="252" width="270" height="130" rx="14" fill="#ff7a1a"/>
+    <rect x="248" y="252" width="270" height="20" rx="10" fill="#fff" opacity=".2"/>
+    <path d="M268 290h230M268 320h230M268 350h230" stroke="#c95a0c" stroke-width="4"/>
+    <rect x="236" y="262" width="22" height="122" rx="6" fill="#d75f0d"/>
+    <text x="383" y="330" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="#fff">WISSÄDAL</text>
+    <path d="M518 282h62q18 0 28 18l26 42v40H518z" fill="#f6f6f2"/>
+    <path d="M532 294h46q10 0 16 10l18 30h-80z" fill="#9fd8ff"/>
+    <path d="M532 294h14l-6 40h-8z" fill="#fff" opacity=".5"/>
+    <!-- Wappen Wiesental an der Tür -->
+    <g transform="translate(547 335)">
+     <path d="M0 0h28v15q0 15-14 15T0 15z" fill="#3374bd" stroke="#1a1a1a" stroke-width="1.2"/>
+     <path d="M14 25C9 20 4.5 16.5 4.5 11.5a4.6 4.6 0 0 1 9.5-2.2 4.6 4.6 0 0 1 9.5 2.2C23.5 16.5 19 20 14 25z" fill="#fff" stroke="#1a1a1a" stroke-width=".9"/>
+    </g>
+    <rect x="618" y="356" width="18" height="10" rx="3" fill="#ffd23f"/>
+    <rect x="518" y="364" width="118" height="18" fill="#dcdcd6"/>
+    <rect x="560" y="268" width="26" height="12" rx="4" fill="#ffbb00"/>
+    <!-- Schüttung am Heck -->
+    <path d="M232 250h30l-4 14h-26z" fill="#3a3f4a"/>
+    <rect x="228" y="246" width="36" height="6" rx="3" fill="#5a5f6c"/>
+    <g fill="#222"><circle class="wheel" cx="300" cy="384" r="26"/><circle class="wheel" cx="460" cy="384" r="26"/><circle class="wheel" cx="590" cy="384" r="26"/></g>
+    <g fill="#bbb"><circle cx="300" cy="384" r="10"/><circle cx="460" cy="384" r="10"/><circle cx="590" cy="384" r="10"/></g>
+    <circle cx="300" cy="384" r="4" fill="#666"/><circle cx="460" cy="384" r="4" fill="#666"/><circle cx="590" cy="384" r="4" fill="#666"/>
+   </g>
+  </svg>
+ </div>
+ <div class="hero-foot">
+  <div class="pill" id="heroNext">Nächste Leerung wird berechnet …</div>
+  <button class="go" id="toCal">Zum Kalender ↓</button>
+ </div>
+</header>
+
+<main class="band" id="kalender">
+ <div class="wrap">
+  <h2>Wann kommt welche Tonne?</h2>
+  <div class="next" id="next"></div>
+
+  <div class="cal-head">
+   <button class="nav" id="prev" aria-label="Vorheriger Monat">‹</button>
+   <h3 id="month">–</h3>
+   <button class="nav" id="nextM" aria-label="Nächster Monat">›</button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="grid"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+  <h3 style="margin-top:26px;font-size:26px">Die nächsten Leerungen</h3>
+  <ul class="list" id="list"></ul>
+
+  <p class="note">
+   <b>Blaue Tonne</b> (Papier, Fa. Kühl): offizielle Termine für Wiesental.
+   <b>Grüne Tonne</b> (Wertstoffe) und <b>schwarze Tonne</b> (Restmüll 60–240 l, beim AWB „graue Tonne“):
+   aus dem 14-Tage-Rhythmus des Abfallwirtschaftsbetriebs berechnet, mit Verschiebung bei Feiertagen auf Montag.
+   Termine mit orangem Punkt liegen in Feiertagswochen – die bitte im
+   <a href="https://www.awb-landkreis-karlsruhe.de/start/wissen/abfuhrkalender.html">offiziellen AWB-Abfuhrkalender</a> prüfen.
+   Tonnen am Abfuhrtag ab 6:00 Uhr an den Gehwegrand stellen.
+  </p>
+ </div>
+</main>
+
+<script>
+{
+const T={
+ blau:{name:'Blaue Tonne',sub:'Papier & Pappe',c:'var(--blue)'},
+ gruen:{name:'Grüne Tonne',sub:'Wertstoffe',c:'var(--green)'},
+ schwarz:{name:'Schwarze Tonne',sub:'Restmüll',c:'var(--black)'}
+};
+const ORDER=['schwarz','gruen','blau'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+
+/* Blaue Tonne – offizielle Termine Wiesental (blauetonne-schlauetonne.de) */
+const blau=['2025-12-15','2026-01-12','2026-02-09','2026-03-09','2026-04-07','2026-05-04','2026-06-01','2026-06-29','2026-07-27','2026-08-24','2026-09-21','2026-10-19','2026-11-16','2026-12-14','2027-01-11','2027-02-08','2027-03-08','2027-04-05','2027-05-03','2027-05-31','2027-06-28','2027-07-26','2027-08-23','2027-09-20','2027-10-18','2027-11-15','2027-12-13','2028-01-10'];
+
+/* Feiertage auf Montag -> Leerung Dienstag */
+const montagsFeiertag=['2026-04-06','2026-05-25','2027-03-29','2027-05-17','2027-11-01'];
+/* bestätigte Sonderverschiebungen aus der Abfall-Info */
+const sonder={'2025-12-29':'2025-12-31','2026-01-05':'2026-01-08'};
+/* Feiertags-/Jahreswechselwochen zum Prüfen */
+const pruef=[['2026-12-21','2027-01-08'],['2027-12-20','2028-01-07']];
+const isPruef=k=>pruef.some(([a,b])=>k>=a&&k<=b);
+
+const ev={};
+const add=(k,t,f)=>{(ev[k]=ev[k]||[]).push({t,f})};
+blau.forEach(k=>add(k,'blau',false));
+function rhythm(start,t){
+ for(let d=parse(start);key(d)<'2028-01-15';d=addD(d,14)){
+  let k=key(d),flag=isPruef(k);
+  if(sonder[k]){k=sonder[k]}
+  else if(montagsFeiertag.includes(k)){k=key(addD(d,1));flag=true}
+  add(k,t,flag);
+ }
+}
+rhythm('2025-12-15','schwarz');
+rhythm('2025-12-22','gruen');
+for(const k in ev)ev[k].sort((a,b)=>ORDER.indexOf(a.t)-ORDER.indexOf(b.t));
+
+const icon=(t,w)=>`<svg viewBox="0 0 40 52" ${w?`width="${w}"`:''} style="color:${T[t].c}" role="img" aria-label="${T[t].name}"><use href="#tonne"/></svg>`;
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const WDL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const fmt=d=>`${WD[d.getDay()]}, ${pad(d.getDate())}.${pad(d.getMonth()+1)}.`;
+const fmtL=d=>`${WDL[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`;
+
+const today=new Date();today.setHours(0,0,0,0);
+const tk=key(today);
+let shown={schwarz:true,gruen:true,blau:true};
+try{const s=JSON.parse(localStorage.getItem('mw-filter'));if(s)shown=Object.assign(shown,s)}catch(e){}
+let cur=new Date(today.getFullYear(),today.getMonth(),1);
+let sel=null;
+const MINM=new Date(today.getFullYear(),today.getMonth(),1),MAXM=new Date(2027,10,1);
+if(cur<MINM)cur=new Date(MINM);if(cur>MAXM)cur=new Date(MAXM);
+
+function rel(d){
+ const n=Math.round((d-today)/864e5);
+ return n===0?'Heute':n===1?'Morgen':`in ${n} Tagen`;
+}
+function nextOf(t){
+ const ks=Object.keys(ev).filter(k=>k>=tk&&ev[k].some(e=>e.t===t)).sort();
+ return ks[0]?parse(ks[0]):null;
+}
+function renderNext(){
+ const items=ORDER.map(t=>({t,d:nextOf(t)})).filter(x=>x.d);
+ document.getElementById('next').innerHTML=items.map(({t,d})=>{
+  const n=Math.round((d-today)/864e5);
+  return `<div class="nc">${icon(t)}<div><b>${T[t].name}</b><small>${T[t].sub}</small><br><span class="when ${n<=1?'soon':''}">${rel(d)} · ${fmt(d)}</span></div></div>`}).join('');
+ items.sort((a,b)=>a.d-b.d);
+ const h=document.getElementById('heroNext');
+ if(items[0]){
+  const d=items[0].d,same=items.filter(x=>+x.d===+d);
+  h.innerHTML=same.map(x=>icon(x.t,22)).join('')+`<span>${rel(d)}: ${same.map(x=>T[x.t].name).join(' + ')}</span>`;
+ }else h.textContent='Keine weiteren Termine hinterlegt';
+}
+function renderLegend(){
+ document.getElementById('legend').innerHTML=ORDER.map(t=>`<button class="tog" data-t="${t}" aria-pressed="${shown[t]}">${icon(t)}${T[t].name}</button>`).join('');
+}
+function vis(k){return k<tk?[]:(ev[k]||[]).filter(e=>shown[e.t])}
+function rangeHTML(from,to){
+ let h='<div class="grid">'+['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="dow">${d}</div>`).join('');
+ const off=(from.getDay()+6)%7;
+ for(let i=0;i<off;i++)h+='<div class="day out"></div>';
+ for(let dt=from;dt<=to;dt=addD(dt,1)){
+  const k=key(dt),e=vis(k),wd=dt.getDay(),d=dt.getDate(),alt=dt.getMonth()%2;
+  const cls=['day',alt?'alt':'',k<tk?'past':'',wd===0||wd===6?'we':'',k===tk?'today':'',e.length?'has':'',k===sel?'sel':''].join(' ');
+  const lab=d===1?`<span class="mlab">${MON[dt.getMonth()].slice(0,3)}</span>`:'';
+  h+=`<div class="${cls}" ${e.length?`data-k="${k}" role="button" tabindex="0" aria-label="${fmtL(dt)}: ${e.map(x=>T[x.t].name).join(', ')}"`:''}>${lab}${d}${e.some(x=>x.f)?'<i class="warn"></i>':''}<div class="bins">${e.map(x=>icon(x.t)).join('')}</div></div>`;
+ }
+ return h+'</div>';
+}
+function renderCal(){
+ const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,1);
+ document.getElementById('month').textContent=y===n.getFullYear()?`${MON[m]} – ${MON[n.getMonth()]} ${y}`:`${MON[m]} ${y} – ${MON[n.getMonth()]} ${n.getFullYear()}`;
+ document.getElementById('prev').disabled=cur<=MINM;
+ document.getElementById('nextM').disabled=cur>=MAXM;
+ let from=new Date(y,m,1);
+ if(y===today.getFullYear()&&m===today.getMonth())from=addD(today,-((today.getDay()+6)%7));
+ document.getElementById('grid').innerHTML=rangeHTML(from,new Date(y,m+2,0));
+ const listItems=[];
+ Object.keys(ev).filter(k=>k>=tk).sort().forEach(k=>vis(k).forEach(x=>{if(listItems.length<12)listItems.push({dt:parse(k),x})}));
+ document.getElementById('list').innerHTML=listItems.length?listItems.map(({dt,x})=>`<li>${icon(x.t)}<time>${fmt(dt)}</time><span>${T[x.t].name}<small style="display:block;color:var(--soft);font-size:13px">${rel(dt)}${x.f?' · <b style="color:var(--accent)">prüfen</b>':''}</small></span></li>`).join(''):'<li>Keine kommenden Leerungen (Filter?)</li>';
+ renderDetail();
+}
+function renderDetail(){
+ const box=document.getElementById('detail');
+ if(!sel||!vis(sel).length){box.innerHTML='<h4>Tipp</h4>Tippe auf einen Tag mit Tonne, um Details zu sehen.';return}
+ const d=parse(sel);
+ box.innerHTML=`<h4>${fmtL(d)}${sel>=tk?' · '+rel(d):''}</h4>`+vis(sel).map(x=>`<div class="row">${icon(x.t)}<div><b>${T[x.t].name}</b><span>${T[x.t].sub}${x.f?' · Feiertagswoche – bitte im AWB-Kalender prüfen':x.t==='blau'?' · offizieller Termin':''}</span></div></div>`).join('');
+}
+
+document.getElementById('prev').addEventListener('click',()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);renderCal()});
+document.getElementById('nextM').addEventListener('click',()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);renderCal()});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;
+ if(e.key==='ArrowLeft'&&cur>MINM)document.getElementById('prev').click();
+ if(e.key==='ArrowRight'&&cur<MAXM)document.getElementById('nextM').click();});
+const pick=el=>{sel=el.dataset.k;renderCal();document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'})};
+document.getElementById('grid').addEventListener('click',e=>{const el=e.target.closest('.day.has');if(el)pick(el)});
+document.getElementById('grid').addEventListener('keydown',e=>{const el=e.target.closest('.day.has');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(el)}});
+document.getElementById('legend').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;
+ shown[b.dataset.t]=!shown[b.dataset.t];try{localStorage.setItem('mw-filter',JSON.stringify(shown))}catch(err){}
+ renderLegend();renderCal()});
+document.getElementById('toCal').addEventListener('click',()=>document.getElementById('kalender').scrollIntoView({behavior:'smooth'}));
+
+const upNext=ORDER.map(nextOf).filter(Boolean).sort((a,b)=>a-b)[0];
+if(upNext&&upNext.getMonth()===cur.getMonth()&&upNext.getFullYear()===cur.getFullYear())sel=key(upNext);
+renderNext();renderLegend();renderCal();
+}
+</script>
+</body>
+</html>
