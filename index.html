@@ -176,11 +176,10 @@ h2{font-size:clamp(32px,6vw,44px)}
    <rect x="0" y="322" width="900" height="6" fill="#bfb8a8"/>
    <rect x="0" y="328" width="900" height="92" fill="var(--road)"/>
    <g fill="#fff" opacity=".7"><rect x="20" y="372" width="60" height="6" rx="3"/><rect x="150" y="372" width="60" height="6" rx="3"/><rect x="280" y="372" width="60" height="6" rx="3"/><rect x="410" y="372" width="60" height="6" rx="3"/><rect x="540" y="372" width="60" height="6" rx="3"/><rect x="670" y="372" width="60" height="6" rx="3"/><rect x="800" y="372" width="60" height="6" rx="3"/></g>
-   <!-- Tonnen am Gehweg -->
-   <use href="#tonne" x="105" y="270" width="34" height="44" style="color:var(--blue)"/>
-   <use href="#tonne" x="300" y="270" width="34" height="44" style="color:var(--green)"/>
+   <!-- Tonnen am Gehweg: immer die, die als Nächstes geleert werden (per Script) -->
+   <g id="strasseTonnen"></g>
    <!-- abgeholte Tonne vor dem mittleren Haus -->
-   <g class="bin"><g class="tip"><use href="#tonne" x="440" y="262" width="40" height="52" style="color:var(--black)"/><g class="lifter"><rect x="478" y="266" width="12" height="40" rx="3" fill="#8a909c"/><rect x="476" y="270" width="8" height="6" rx="2" fill="#5a5f6c"/><rect x="476" y="294" width="8" height="6" rx="2" fill="#5a5f6c"/></g></g></g>
+   <g class="bin"><g class="tip"><use id="abholTonne" href="#tonne" x="440" y="262" width="40" height="52" style="color:var(--black)"/><g class="lifter"><rect x="478" y="266" width="12" height="40" rx="3" fill="#8a909c"/><rect x="476" y="270" width="8" height="6" rx="2" fill="#5a5f6c"/><rect x="476" y="294" width="8" height="6" rx="2" fill="#5a5f6c"/></g></g></g>
    <!-- Müllauto -->
    <g class="truck">
     <ellipse cx="420" cy="404" rx="190" ry="10" fill="#000" opacity=".25"/>
@@ -210,14 +209,14 @@ h2{font-size:clamp(32px,6vw,44px)}
    <!-- Müll, der aus der Tonne in die Schüttung fällt -->
    <clipPath id="trichter"><rect width="900" height="256"/></clipPath>
    <g clip-path="url(#trichter)">
-    <g class="m r" style="animation-delay:0s"><g transform="translate(500.4 232.2) scale(1.4)"><path d="M-5-1-2-5 3-4 5 0 3 4-1 5-5 3z" fill="#f6f3ea" stroke="#a9a293" stroke-width=".8" stroke-linejoin="round"/><path d="M-2-2 1 0-1 3M1-3 3 1" fill="none" stroke="#a9a293" stroke-width=".6"/></g></g>
-    <g class="m l" style="animation-delay:.08s"><g transform="translate(497.0 237.1) scale(1.4)"><path d="M0 5-6-2Q-3-1-1 0Q-1-5 2-7Q2-2 1 1Q4-1 7 0Q3 2 1 5z" fill="#f4d03f" stroke="#b8961c" stroke-width=".6" stroke-linejoin="round"/><path d="M-1 5h2v2h-2z" fill="#6b4a1e"/></g></g>
-    <g class="m l" style="animation-delay:.16s"><g transform="translate(503.8 227.2) scale(1.4)"><rect x="-3.5" y="-5.5" width="7" height="11" rx="1.4" fill="#d6332f"/><rect x="-3.5" y="-5.5" width="7" height="2.2" rx=".9" fill="#c9ced6"/><rect x="-1.8" y="-2" width="1.3" height="6" fill="#fff" opacity=".55"/></g></g>
-    <g class="m r" style="animation-delay:.26s"><g transform="translate(493.5 242.0) scale(1.4)"><path d="M-5 5Q-7-1-2-3L-1-5 0-3 1-5 2-3Q7-1 5 5z" fill="#6c7280"/><path d="M-3 1Q0 3 3 1" fill="none" stroke="#9aa0ac" stroke-width=".7"/></g></g>
-    <g class="m l" style="animation-delay:.34s"><g transform="translate(507.2 222.3) scale(1.4)"><path d="M-1.5-8h3v3l1.8 2.2V7h-6.6V-2.8L-1.5-5z" fill="#2e8b57"/><rect x="-1.8" y="-9.5" width="3.6" height="2" rx=".5" fill="#1d5c39"/><rect x="-3.3" y="0" width="6.6" height="3" fill="#f2efe2"/></g></g>
-    <g class="m l" style="animation-delay:.44s"><g transform="translate(510.7 217.4) scale(1.4)"><ellipse cy="-4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M-2-3.5Q-.6 0-2 3.5h4Q.6 0 2-3.5z" fill="#f3e6b8"/><ellipse cy="4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M0-5.6V-8" stroke="#5b3a1a" stroke-width="1.1" stroke-linecap="round"/></g></g>
-    <g class="m r" style="animation-delay:.56s"><g transform="translate(501.5 230.5) scale(1.4)"><path d="M-5-4 4-5 5 3-4 4z" fill="#e4e1d8" stroke="#a9a293" stroke-width=".6"/><path d="M-3-2h5M-3 0h6M-3 2h4" stroke="#8d877a" stroke-width=".7"/></g></g>
-    <g class="m r" style="animation-delay:.66s"><g transform="translate(498.1 235.4) scale(1.4)"><path d="M-4-4h8l-1.2 8h-5.6z" fill="#fbfbfb" stroke="#b9c0cc" stroke-width=".6"/><rect x="-4.6" y="-5.2" width="9.2" height="1.6" rx=".6" fill="#9ec5e8"/><path d="M-3-1h6" stroke="#e85d75" stroke-width="1.2"/></g></g>
+    <g class="m r" style="animation-delay:0s"><g class="mf" transform="translate(500.4 232.2) scale(1.4)"><path d="M-5-1-2-5 3-4 5 0 3 4-1 5-5 3z" fill="#f6f3ea" stroke="#a9a293" stroke-width=".8" stroke-linejoin="round"/><path d="M-2-2 1 0-1 3M1-3 3 1" fill="none" stroke="#a9a293" stroke-width=".6"/></g></g>
+    <g class="m l" style="animation-delay:.08s"><g class="mf" transform="translate(497.0 237.1) scale(1.4)"><path d="M0 5-6-2Q-3-1-1 0Q-1-5 2-7Q2-2 1 1Q4-1 7 0Q3 2 1 5z" fill="#f4d03f" stroke="#b8961c" stroke-width=".6" stroke-linejoin="round"/><path d="M-1 5h2v2h-2z" fill="#6b4a1e"/></g></g>
+    <g class="m l" style="animation-delay:.16s"><g class="mf" transform="translate(503.8 227.2) scale(1.4)"><rect x="-3.5" y="-5.5" width="7" height="11" rx="1.4" fill="#d6332f"/><rect x="-3.5" y="-5.5" width="7" height="2.2" rx=".9" fill="#c9ced6"/><rect x="-1.8" y="-2" width="1.3" height="6" fill="#fff" opacity=".55"/></g></g>
+    <g class="m r" style="animation-delay:.26s"><g class="mf" transform="translate(493.5 242.0) scale(1.4)"><path d="M-5 5Q-7-1-2-3L-1-5 0-3 1-5 2-3Q7-1 5 5z" fill="#6c7280"/><path d="M-3 1Q0 3 3 1" fill="none" stroke="#9aa0ac" stroke-width=".7"/></g></g>
+    <g class="m l" style="animation-delay:.34s"><g class="mf" transform="translate(507.2 222.3) scale(1.4)"><path d="M-1.5-8h3v3l1.8 2.2V7h-6.6V-2.8L-1.5-5z" fill="#2e8b57"/><rect x="-1.8" y="-9.5" width="3.6" height="2" rx=".5" fill="#1d5c39"/><rect x="-3.3" y="0" width="6.6" height="3" fill="#f2efe2"/></g></g>
+    <g class="m l" style="animation-delay:.44s"><g class="mf" transform="translate(510.7 217.4) scale(1.4)"><ellipse cy="-4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M-2-3.5Q-.6 0-2 3.5h4Q.6 0 2-3.5z" fill="#f3e6b8"/><ellipse cy="4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M0-5.6V-8" stroke="#5b3a1a" stroke-width="1.1" stroke-linecap="round"/></g></g>
+    <g class="m r" style="animation-delay:.56s"><g class="mf" transform="translate(501.5 230.5) scale(1.4)"><path d="M-5-4 4-5 5 3-4 4z" fill="#e4e1d8" stroke="#a9a293" stroke-width=".6"/><path d="M-3-2h5M-3 0h6M-3 2h4" stroke="#8d877a" stroke-width=".7"/></g></g>
+    <g class="m r" style="animation-delay:.66s"><g class="mf" transform="translate(498.1 235.4) scale(1.4)"><path d="M-4-4h8l-1.2 8h-5.6z" fill="#fbfbfb" stroke="#b9c0cc" stroke-width=".6"/><rect x="-4.6" y="-5.2" width="9.2" height="1.6" rx=".6" fill="#9ec5e8"/><path d="M-3-1h6" stroke="#e85d75" stroke-width="1.2"/></g></g>
    </g>
   </svg>
  </div>
@@ -300,13 +299,16 @@ const WDL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Sams
 const fmt=d=>`${WD[d.getDay()]}, ${pad(d.getDate())}.${pad(d.getMonth()+1)}.`;
 const fmtL=d=>`${WDL[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}`;
 
-const today=new Date();today.setHours(0,0,0,0);
-const tk=key(today);
+let today=new Date();today.setHours(0,0,0,0);
+let tk=key(today);
+/* Ab 12 Uhr gilt die heutige Leerung als erledigt – dann zählt schon die nächste */
+const ERLEDIGT_AB=12;
+function startKey(){return new Date().getHours()>=ERLEDIGT_AB?key(addD(today,1)):tk}
 let shown={schwarz:true,gruen:true,blau:true};
 try{const s=JSON.parse(localStorage.getItem('mw-filter'));if(s)shown=Object.assign(shown,s)}catch(e){}
 let cur=new Date(today.getFullYear(),today.getMonth(),1);
 let sel=null;
-const MINM=new Date(today.getFullYear(),today.getMonth(),1),MAXM=new Date(2027,10,1);
+let MINM=new Date(today.getFullYear(),today.getMonth(),1);const MAXM=new Date(2027,10,1);
 if(cur<MINM)cur=new Date(MINM);if(cur>MAXM)cur=new Date(MAXM);
 
 function rel(d){
@@ -314,20 +316,58 @@ function rel(d){
  return n===0?'Heute':n===1?'Morgen':`in ${n} Tagen`;
 }
 function nextOf(t){
- const ks=Object.keys(ev).filter(k=>k>=tk&&ev[k].some(e=>e.t===t)).sort();
+ const sk=startKey(),ks=Object.keys(ev).filter(k=>k>=sk&&ev[k].some(e=>e.t===t)).sort();
  return ks[0]?parse(ks[0]):null;
+}
+/* Nächste Leerung (berücksichtigt die ein-/ausgeblendeten Tonnen) */
+function naechste(){
+ const f=ORDER.some(t=>shown[t])?(t=>shown[t]):(()=>true),sk=startKey();
+ const ks=Object.keys(ev).filter(k=>k>=sk&&ev[k].some(e=>f(e.t))).sort();
+ return ks[0]?{d:parse(ks[0]),types:ev[ks[0]].filter(e=>f(e.t)).map(e=>e.t)}:null;
+}
+/* Müll, der beim Leeren herausfällt – passend zur Tonne */
+const M={
+ beutel:'<path d="M-5 5Q-7-1-2-3L-1-5 0-3 1-5 2-3Q7-1 5 5z" fill="#6c7280"/><path d="M-3 1Q0 3 3 1" fill="none" stroke="#9aa0ac" stroke-width=".7"/>',
+ beutel2:'<path d="M-5 5Q-7-1-2-3L-1-5 0-3 1-5 2-3Q7-1 5 5z" fill="#3f4b40"/><path d="M-3 1Q0 3 3 1" fill="none" stroke="#6f7d70" stroke-width=".7"/>',
+ banane:'<path d="M0 5-6-2Q-3-1-1 0Q-1-5 2-7Q2-2 1 1Q4-1 7 0Q3 2 1 5z" fill="#f4d03f" stroke="#b8961c" stroke-width=".6" stroke-linejoin="round"/><path d="M-1 5h2v2h-2z" fill="#6b4a1e"/>',
+ apfel:'<ellipse cy="-4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M-2-3.5Q-.6 0-2 3.5h4Q.6 0 2-3.5z" fill="#f3e6b8"/><ellipse cy="4" rx="3.6" ry="1.9" fill="#c0392b"/><path d="M0-5.6V-8" stroke="#5b3a1a" stroke-width="1.1" stroke-linecap="round"/>',
+ fisch:'<path d="M-6 0H4M-4-3V3M-2-3.5V3.5M0-3V3M2-2.5V2.5M-6 0-8.5-2.5M-6 0-8.5 2.5" stroke="#d9d4c7" stroke-width="1.2" stroke-linecap="round"/><path d="M4-3 7.5 0 4 3z" fill="#d9d4c7"/>',
+ papier:'<path d="M-5-1-2-5 3-4 5 0 3 4-1 5-5 3z" fill="#f6f3ea" stroke="#a9a293" stroke-width=".8" stroke-linejoin="round"/><path d="M-2-2 1 0-1 3M1-3 3 1" fill="none" stroke="#a9a293" stroke-width=".6"/>',
+ zeitung:'<path d="M-5-4 4-5 5 3-4 4z" fill="#e4e1d8" stroke="#a9a293" stroke-width=".6"/><path d="M-3-2h5M-3 0h6M-3 2h4" stroke="#8d877a" stroke-width=".7"/>',
+ karton:'<path d="M-6-4.5h12v9h-12z" fill="#c9a06a" stroke="#8f6a3a" stroke-width=".7"/><path d="M-6-1.5h12" stroke="#8f6a3a" stroke-width=".6"/><rect x="-1" y="-4.5" width="2" height="9" fill="#ead9b5"/>',
+ brief:'<rect x="-6" y="-4" width="12" height="8" rx=".8" fill="#fbfaf5" stroke="#a9a293" stroke-width=".7"/><path d="M-6-4 0 1 6-4" fill="none" stroke="#a9a293" stroke-width=".7"/>',
+ dose:'<rect x="-3.5" y="-5.5" width="7" height="11" rx="1.4" fill="#d6332f"/><rect x="-3.5" y="-5.5" width="7" height="2.2" rx=".9" fill="#c9ced6"/><rect x="-1.8" y="-2" width="1.3" height="6" fill="#fff" opacity=".55"/>',
+ pet:'<path d="M-1.5-8h3v2.5l2 2.5V7.5h-7V-3l2-2.5z" fill="#bfe3f5" stroke="#7fb6d6" stroke-width=".6"/><rect x="-1.8" y="-9.6" width="3.6" height="2.2" rx=".5" fill="#2a7fd4"/><rect x="-3.5" y="0" width="7" height="2.6" fill="#ff8a3d"/>',
+ joghurt:'<path d="M-4-4h8l-1.2 8h-5.6z" fill="#fbfbfb" stroke="#b9c0cc" stroke-width=".6"/><rect x="-4.6" y="-5.2" width="9.2" height="1.6" rx=".6" fill="#9ec5e8"/><path d="M-3-1h6" stroke="#e85d75" stroke-width="1.2"/>',
+ tetra:'<path d="M-3.5-3 0-6.5 3.5-3V7h-7z" fill="#fff" stroke="#9fb3c8" stroke-width=".6"/><path d="M-3.5 0h7v4h-7z" fill="#3a8ee6"/><path d="M-3.5-3h7" stroke="#9fb3c8" stroke-width=".6"/>'
+};
+const MUELL={
+ schwarz:['beutel','banane','fisch','apfel','beutel2','fisch','banane','beutel'],
+ blau:['zeitung','karton','papier','brief','karton','zeitung','brief','papier'],
+ gruen:['dose','pet','joghurt','tetra','pet','dose','tetra','joghurt']
+};
+/* Vor jedem Haus stehen die Tonnen der nächsten Leerung; vor dem mittleren Haus holt das Müllauto ab */
+const HAEUSER=[112,300,652,815];
+function renderStrasse(n){
+ const types=n?n.types:['schwarz'];
+ document.getElementById('abholTonne').style.color=T[types[0]].c;
+ let h='';
+ const tonne=(x,t)=>`<use href="#tonne" x="${x}" y="267" width="36" height="47" style="color:${T[t].c}"/>`;
+ HAEUSER.forEach(x=>types.forEach((t,i)=>{h+=tonne(x-i*40,t)}));
+ types.slice(1).forEach((t,i)=>{h+=tonne(398-i*40,t)});
+ document.getElementById('strasseTonnen').innerHTML=h;
+ const set=MUELL[types[0]];
+ document.querySelectorAll('.mf').forEach((g,i)=>{g.innerHTML=M[set[i%set.length]]});
 }
 function renderNext(){
  const items=ORDER.map(t=>({t,d:nextOf(t)})).filter(x=>x.d);
  document.getElementById('next').innerHTML=items.map(({t,d})=>{
   const n=Math.round((d-today)/864e5);
   return `<div class="nc">${icon(t)}<div><b>${T[t].name}</b><small>${T[t].sub}</small><br><span class="when ${n<=1?'soon':''}">${rel(d)} · ${fmt(d)}</span></div></div>`}).join('');
- items.sort((a,b)=>a.d-b.d);
- const h=document.getElementById('heroNext');
- if(items[0]){
-  const d=items[0].d,same=items.filter(x=>+x.d===+d);
-  h.innerHTML=same.map(x=>icon(x.t,22)).join('')+`<span>${rel(d)}: ${same.map(x=>T[x.t].name).join(' + ')}</span>`;
- }else h.textContent='Keine weiteren Termine hinterlegt';
+ const h=document.getElementById('heroNext'),n=naechste();
+ if(n)h.innerHTML=n.types.map(t=>icon(t,22)).join('')+`<span>${rel(n.d)}: ${n.types.map(t=>T[t].name).join(' + ')}</span>`;
+ else h.textContent='Keine weiteren Termine hinterlegt';
+ renderStrasse(n);
 }
 function renderLegend(){
  document.getElementById('legend').innerHTML=ORDER.map(t=>`<button class="tog" data-t="${t}" aria-pressed="${shown[t]}">${icon(t)}${T[t].name}</button>`).join('');
@@ -354,7 +394,7 @@ function renderCal(){
  if(y===today.getFullYear()&&m===today.getMonth())from=addD(today,-((today.getDay()+6)%7));
  document.getElementById('grid').innerHTML=rangeHTML(from,new Date(y,m+2,0));
  const listItems=[];
- Object.keys(ev).filter(k=>k>=tk).sort().forEach(k=>vis(k).forEach(x=>{if(listItems.length<12)listItems.push({dt:parse(k),x})}));
+ Object.keys(ev).filter(k=>k>=startKey()).sort().forEach(k=>vis(k).forEach(x=>{if(listItems.length<12)listItems.push({dt:parse(k),x})}));
  document.getElementById('list').innerHTML=listItems.length?listItems.map(({dt,x})=>`<li>${icon(x.t)}<time>${fmt(dt)}</time><span>${T[x.t].name}<small style="display:block;color:var(--soft);font-size:13px">${rel(dt)}${x.f?' · <b style="color:var(--accent)">prüfen</b>':''}</small></span></li>`).join(''):'<li>Keine kommenden Leerungen (Filter?)</li>';
  renderDetail();
 }
@@ -375,11 +415,11 @@ document.getElementById('grid').addEventListener('click',e=>{const el=e.target.c
 document.getElementById('grid').addEventListener('keydown',e=>{const el=e.target.closest('.day.has');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(el)}});
 document.getElementById('legend').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;
  shown[b.dataset.t]=!shown[b.dataset.t];try{localStorage.setItem('mw-filter',JSON.stringify(shown))}catch(err){}
- renderLegend();renderCal()});
+ renderLegend();renderNext();renderCal()});
 document.getElementById('toCal').addEventListener('click',()=>document.getElementById('kalender').scrollIntoView({behavior:'smooth'}));
 
 const upNext=ORDER.map(nextOf).filter(Boolean).sort((a,b)=>a-b)[0];
-if(upNext&&upNext.getMonth()===cur.getMonth()&&upNext.getFullYear()===cur.getFullYear())sel=key(upNext);
+if(upNext&&upNext<new Date(cur.getFullYear(),cur.getMonth()+2,1))sel=key(upNext);
 renderNext();renderLegend();renderCal();
 
 /* Tag hell, abends/nachts dunkel – nach Sonnenauf- und -untergang in Wiesental */
@@ -400,7 +440,19 @@ function tagNacht(){
  const now=new Date(),{auf,unter}=sonne(now);
  document.documentElement.dataset.theme=(now>=auf&&now<unter)?'light':'dark';
 }
-tagNacht();setInterval(tagNacht,60000);
+/* jede Minute: Tag/Nacht prüfen und um 12 Uhr bzw. um Mitternacht neu berechnen */
+let zustand='';
+function tick(){
+ tagNacht();
+ const jetzt=new Date(),z=key(jetzt)+(jetzt.getHours()>=ERLEDIGT_AB?'+':'');
+ if(z===zustand)return;
+ const erst=!zustand;zustand=z;
+ if(erst)return;
+ today=new Date();today.setHours(0,0,0,0);tk=key(today);
+ MINM=new Date(today.getFullYear(),today.getMonth(),1);if(cur<MINM)cur=new Date(MINM);
+ renderNext();renderCal();
+}
+tick();setInterval(tick,60000);
 }
 </script>
 </body>
