@@ -4,7 +4,7 @@
   "description": "Abfuhrkalender für Wiesental (68753 Waghäusel)",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#7cc7f2",
   "icons": [
