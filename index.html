@@ -157,7 +157,8 @@ h2{font-size:clamp(32px,6vw,44px)}
 .list{margin-top:18px;columns:2 260px;column-gap:24px;padding:0;list-style:none}
 .list li{break-inside:avoid;display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .list svg{width:20px;height:26px;flex:none}
-.list time{font-weight:800;white-space:nowrap;min-width:6.5em}
+.list .ic{display:flex;gap:2px;flex:none;width:42px}
+.list time{font-weight:800;white-space:nowrap;min-width:5.8em}
 .note{margin-top:26px;font-size:14px;color:var(--soft)}
 .note a{color:inherit;font-weight:800}
 @media(max-width:600px){.next{grid-template-columns:1fr}.day{border-radius:10px;font-size:13px;padding:3px 1px}.grid{gap:4px}}
@@ -429,6 +430,8 @@ let sel=null;
 let MINM=new Date(today.getFullYear(),today.getMonth(),1);const MAXM=new Date(2027,10,1);
 if(cur<MINM)cur=new Date(MINM);if(cur>MAXM)cur=new Date(MAXM);
 
+/* "Grüne Tonne" bzw. bei mehreren am selben Tag "Schwarze + Blaue Tonne" */
+function namen(ts){return ts.length===1?T[ts[0]].name:ts.map(t=>T[t].name.replace(' Tonne','')).join(' + ')+' Tonne'}
 function rel(d){
  const n=Math.round((d-today)/864e5);
  return n===0?'Heute':n===1?'Morgen':`in ${n} Tagen`;
@@ -483,7 +486,7 @@ function renderNext(){
   const n=Math.round((d-today)/864e5);
   return `<div class="nc">${icon(t)}<div><b>${T[t].name}</b><small>${T[t].sub}</small><br><span class="when ${n<=1?'soon':''}">${rel(d)} · ${fmt(d)}</span></div></div>`}).join('');
  const h=document.getElementById('heroNext'),n=naechste();
- if(n)h.innerHTML=n.types.map(t=>icon(t,22)).join('')+`<span>${rel(n.d)}: ${n.types.map(t=>T[t].name).join(' + ')}</span>`;
+ if(n)h.innerHTML=n.types.map(t=>icon(t,22)).join('')+`<span>${rel(n.d)}: ${namen(n.types)}</span>`;
  else h.textContent='Keine weiteren Termine hinterlegt';
  renderStrasse(n);
 }
@@ -512,8 +515,8 @@ function renderCal(){
  if(y===today.getFullYear()&&m===today.getMonth())from=addD(today,-((today.getDay()+6)%7));
  document.getElementById('grid').innerHTML=rangeHTML(from,new Date(y,m+2,0));
  const listItems=[];
- Object.keys(ev).filter(k=>k>=startKey()).sort().forEach(k=>vis(k).forEach(x=>{if(listItems.length<12)listItems.push({dt:parse(k),x})}));
- document.getElementById('list').innerHTML=listItems.length?listItems.map(({dt,x})=>`<li>${icon(x.t)}<time>${fmt(dt)}</time><span>${T[x.t].name}<small style="display:block;color:var(--soft);font-size:13px">${rel(dt)}${x.f?' · <b style="color:var(--accent)">prüfen</b>':''}</small></span></li>`).join(''):'<li>Keine kommenden Leerungen (Filter?)</li>';
+ Object.keys(ev).filter(k=>k>=startKey()).sort().forEach(k=>{const e=vis(k);if(e.length&&listItems.length<12)listItems.push({dt:parse(k),e})});
+ document.getElementById('list').innerHTML=listItems.length?listItems.map(({dt,e})=>`<li><span class="ic">${e.map(x=>icon(x.t)).join('')}</span><time>${fmt(dt)}</time><span>${namen(e.map(x=>x.t))}<small style="display:block;color:var(--soft);font-size:13px">${rel(dt)}${e.some(x=>x.f)?' · <b style="color:var(--accent)">prüfen</b>':''}</small></span></li>`).join(''):'<li>Keine kommenden Leerungen (Filter?)</li>';
  renderDetail();
 }
 function renderDetail(){
