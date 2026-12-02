@@ -29,7 +29,7 @@ LAYOUT: Startbild bildschirmfüllend, darunter Nächste-Leerung-Karten und Monat
 --sky1:light-dark(#7cc7f2,#0b1430);--sky2:light-dark(#d8f1ff,#253a6b);
 --grass:light-dark(#8fd06b,#2f5a3a);--road:light-dark(#596173,#2c3242);--walk:light-dark(#d9d4c7,#5a5f6c);
 --win:light-dark(#cfeaff,#ffd66b);--sun:light-dark(#ffd23f,#f4f1e0);
---lampe:light-dark(#dfe7ee,#ffe7a0);--blue:#1f6fe0;--green:#22a04b;--black:#26282e;--accent:#ff7a1a}
+--lampe:light-dark(#dfe7ee,#ffe7a0);--turm:light-dark(#c3cedc,#1b2442);--turmdach:light-dark(#a5b4c8,#151d36);--turmuhr:light-dark(#e9eef5,#ffe39a);--blue:#1f6fe0;--green:#22a04b;--black:#26282e;--accent:#ff7a1a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -72,6 +72,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 @keyframes fallR{0%,46.4%{opacity:0;transform:translate(0,0) rotate(0)}46.5%{opacity:1;transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}51%{opacity:1;transform:translate(1px,46px) rotate(230deg)}51.1%,100%{opacity:0;transform:translate(1px,46px) rotate(230deg)}}
 @keyframes fallL{0%,46.4%{opacity:0;transform:translate(0,0) rotate(0)}46.5%{opacity:1;transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}51%{opacity:1;transform:translate(-5px,46px) rotate(-250deg)}51.1%,100%{opacity:0;transform:translate(-5px,46px) rotate(-250deg)}}
 @keyframes float{from{transform:translateX(-200px)}to{transform:translateX(1100px)}}
+/* Eule, die nachts ab und zu auf dem Kirchturm landet */
+.eule{animation:eule 80s linear infinite;animation-delay:-4s}
+.eu-flug{opacity:0;animation:euFlug 80s linear infinite;animation-delay:-4s}
+.eu-sitz{animation:euSitz 80s linear infinite;animation-delay:-4s}
+.eflap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .38s ease-in-out infinite alternate}
+.augen{transform-box:fill-box;transform-origin:center;animation:blinzeln 5s linear infinite}
+@keyframes eule{0%{transform:translate(-690px,-40px)}3.5%{transform:translate(-520px,-58px)}7%{transform:translate(-340px,-34px)}10.5%{transform:translate(-160px,-52px)}13%{transform:translate(-40px,-22px);animation-timing-function:ease-out}14%,45%{transform:translate(0,0);animation-timing-function:ease-in}48%{transform:translate(50px,-34px)}51%{transform:translate(180px,-62px)}55%,100%{transform:translate(430px,-96px)}}
+@keyframes euFlug{0%,13.8%{opacity:1}14%,44.8%{opacity:0}45%,100%{opacity:1}}
+@keyframes euSitz{0%,13.8%{opacity:0}14%,44.8%{opacity:1}45%,100%{opacity:0}}
+@keyframes blinzeln{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}}
 /* Leben in der Straße: tagsüber Vögel, nachts Glühwürmchen, Laternenlicht und Motten */
 .nacht{display:none}
 :root[data-theme=dark] .nacht{display:inline}
@@ -103,7 +113,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 @keyframes motteB{0%{transform:translate(40px,-30px);opacity:0}10%{transform:translate(14px,-10px);opacity:1}18%{transform:translate(-8px,-16px)}26%{transform:translate(-15px,4px)}34%{transform:translate(6px,12px)}42%{transform:translate(16px,-4px)}50%{transform:translate(-2px,-15px)}58%{transform:translate(-13px,-3px)}66%{transform:translate(8px,7px)}72%{transform:translate(12px,-12px);opacity:1}84%,100%{transform:translate(46px,-40px);opacity:0}}
 .mflap{transform-box:fill-box;transform-origin:center;animation:mflap .09s linear infinite alternate}
 @keyframes mflap{to{transform:scaleX(.3)}}
-@media (prefers-reduced-motion:reduce){.truck,.bin,.tip,.wheel,.cloud,.lifter,.m,.zug,.flap,.vogel,.fl-flug,.fl-sitz,.wflap,.gw,.blink,.motte,.mflap{animation:none}.truck{transform:translateX(250px)}}
+@media (prefers-reduced-motion:reduce){.eule,.eu-flug,.eu-sitz,.eflap,.augen,.truck,.bin,.tip,.wheel,.cloud,.lifter,.m,.zug,.flap,.vogel,.fl-flug,.fl-sitz,.wflap,.gw,.blink,.motte,.mflap{animation:none}.truck{transform:translateX(250px)}}
 
 /* Inhalt */
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
@@ -202,6 +212,28 @@ h2{font-size:clamp(32px,6vw,44px)}
    <!-- Vögel am Himmel (tagsüber) -->
    <g class="tag zug"><g transform="translate(0 64)"><g class="flap"><path d="M-7 0Q-3.5-5 0 0Q3.5-5 7 0" fill="none" stroke="#3b4252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(-20 10)"><g class="flap" style="animation-delay:-.2s"><path d="M-7 0Q-3.5-5 0 0Q3.5-5 7 0" fill="none" stroke="#3b4252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(-36 -4)"><g class="flap" style="animation-delay:-.1s"><path d="M-7 0Q-3.5-5 0 0Q3.5-5 7 0" fill="none" stroke="#3b4252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
    <g class="tag zug z2"><g transform="translate(0 116) scale(.8)"><g class="flap" style="animation-delay:-.3s"><path d="M-7 0Q-3.5-5 0 0Q3.5-5 7 0" fill="none" stroke="#3b4252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(-22 -8)"><g class="flap"><path d="M-7 0Q-3.5-5 0 0Q3.5-5 7 0" fill="none" stroke="#3b4252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>
+   <!-- Kirchturm im Hintergrund -->
+   <g>
+    <rect x="594" y="96" width="24" height="170" style="fill:var(--turm)"/>
+    <path d="M592 92 606 40 620 92z" style="fill:var(--turmdach)"/>
+    <rect x="586" y="91" width="40" height="6" rx="1.5" style="fill:var(--turmdach)"/>
+    <path d="M606 40V27M601.5 32h9" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--turmdach)"/>
+    <path d="M601 118v-8a5 5 0 0 1 10 0v8z" style="fill:var(--turmdach)"/>
+    <circle cx="606" cy="132" r="5.5" style="fill:var(--turmuhr)"/>
+    <path d="M606 128.5V132l2.4 1.6" fill="none" stroke-width="1" stroke-linecap="round" style="stroke:var(--turmdach)"/>
+   </g>
+   <!-- Eule (nachts, ab und zu) -->
+   <g class="nacht"><g class="eule"><g transform="translate(622 92)">
+    <g class="eu-flug"><g class="eflap"><path d="M-5-10Q-14-17-22-10Q-14-9-6-5zM5-10Q14-17 22-10Q14-9 6-5z" fill="#5a412a"/></g></g>
+    <path d="M-5.5-13.5-6.6-18.6-2.5-14.8zM5.5-13.5 6.6-18.6 2.5-14.8z" fill="#6e5236"/>
+    <ellipse cy="-8" rx="6.5" ry="8" fill="#6e5236"/>
+    <ellipse cy="-5.5" rx="4.2" ry="5" fill="#c9a77a"/>
+    <g class="eu-sitz"><ellipse cx="-5.6" cy="-7" rx="2.4" ry="5.4" fill="#5a412a"/><ellipse cx="5.6" cy="-7" rx="2.4" ry="5.4" fill="#5a412a"/></g>
+    <circle cx="-2.6" cy="-11" r="3" fill="#d9bf94"/><circle cx="2.6" cy="-11" r="3" fill="#d9bf94"/>
+    <g class="augen"><circle cx="-2.6" cy="-11" r="1.9" fill="#ffd23f"/><circle cx="2.6" cy="-11" r="1.9" fill="#ffd23f"/><circle cx="-2.6" cy="-11" r=".9" fill="#111"/><circle cx="2.6" cy="-11" r=".9" fill="#111"/></g>
+    <path d="M-.9-9.6h1.8L0-7.6z" fill="#e0a030"/>
+    <path d="M-2.2-.7v1M2.2-.7v1" stroke="#e0a030" stroke-width="1" stroke-linecap="round"/>
+   </g></g></g>
    <path d="M0 250 Q220 220 450 245 T900 235 V320 H0z" fill="var(--grass)" opacity=".6"/>
    <!-- Häuser -->
    <use href="#haus" transform="translate(40 120) scale(.95)" style="--wall:#f6c89f;--roof:#c8492e"/>
