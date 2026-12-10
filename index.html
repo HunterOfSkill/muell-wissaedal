@@ -66,6 +66,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 @keyframes lift{0%,33%{transform:translate(0,0)}37%{transform:translate(6px,0)}42%,61%{transform:translate(6px,-16px)}65%,100%{transform:translate(0,0)}}
 @keyframes tip{0%,42%{transform:rotate(0)}47%{transform:rotate(125deg)}49%{transform:rotate(117deg)}51%{transform:rotate(129deg)}53%{transform:rotate(119deg)}55%,56%{transform:rotate(125deg)}61%,100%{transform:rotate(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* Zwei Tonnen am selben Tag: Müllauto hält an zwei Häusern und leert an jedem eine Tonne (16-s-Zyklus) */
+@media (prefers-reduced-motion:no-preference){
+.zwei .truck{animation:drive2 16s ease-in-out infinite}
+.zwei .bin{animation:lift2 16s ease-in-out infinite}
+.zwei .tip{animation:tip2 16s ease-in-out infinite}
+.zwei .lifter{animation:lifter2 16s ease-in-out infinite}
+.zwei .m.r{animation-name:fallR2;animation-duration:16s}.zwei .m.l{animation-name:fallL2;animation-duration:16s}
+.zwei .stop1 .bin,.zwei .stop1 .tip,.zwei .stop1 .lifter{animation-delay:-5.3s}
+}
+@keyframes drive2{0%{transform:translateX(-700px)}18.75%,42.5%{transform:translateX(60px)}51.875%,75.625%{transform:translateX(250px)}100%{transform:translateX(1150px)}}
+@keyframes lift2{0%,53.75%{transform:translate(0,0)}56.25%{transform:translate(6px,0)}59.375%,71.25%{transform:translate(6px,-16px)}73.75%,100%{transform:translate(0,0)}}
+@keyframes tip2{0%,59.375%{transform:rotate(0)}62.5%{transform:rotate(125deg)}63.75%{transform:rotate(117deg)}65%{transform:rotate(129deg)}66.25%{transform:rotate(119deg)}67.5%,68.125%{transform:rotate(125deg)}71.25%,100%{transform:rotate(0)}}
+@keyframes lifter2{0%,55%{opacity:0}56.25%,72.5%{opacity:1}73.75%,100%{opacity:0}}
+@keyframes fallR2{0%,62.125%{opacity:0;transform:translate(0,0) rotate(0)}62.1875%{opacity:1;transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}65%{opacity:1;transform:translate(1px,46px) rotate(230deg)}65.0625%,100%{opacity:0;transform:translate(1px,46px) rotate(230deg)}}
+@keyframes fallL2{0%,62.125%{opacity:0;transform:translate(0,0) rotate(0)}62.1875%{opacity:1;transform:translate(0,0) rotate(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}65%{opacity:1;transform:translate(-5px,46px) rotate(-250deg)}65.0625%,100%{opacity:0;transform:translate(-5px,46px) rotate(-250deg)}}
 /* Müll fällt aus der gekippten Tonne in die Schüttung */
 .m{opacity:0;transform-box:fill-box;transform-origin:center}
 .m.r{animation:fallR 10s linear infinite}.m.l{animation:fallL 10s linear infinite}
@@ -298,7 +313,9 @@ h2{font-size:clamp(32px,6vw,44px)}
     <g class="nacht"><g class="motte mo2" style="animation-delay:-2s"><g class="mflap"><path d="M0 203-5.6 199.6-6 206zM0 203 5.6 199.6 6 206z" fill="#d9cfb4" stroke="#6f6a5e" stroke-width=".5" stroke-linejoin="round"/><rect x="-.7" y="200.6" width="1.4" height="5" rx=".7" fill="#6f6a5e"/></g></g><g class="motte" style="animation-delay:-5s"><g class="mflap"><path d="M0 203-5.6 199.6-6 206zM0 203 5.6 199.6 6 206z" fill="#d9cfb4" stroke="#6f6a5e" stroke-width=".5" stroke-linejoin="round"/><rect x="-.7" y="200.6" width="1.4" height="5" rx=".7" fill="#6f6a5e"/></g></g></g>
    </g>
    <!-- abgeholte Tonne vor dem mittleren Haus -->
-   <g class="bin"><g class="tip"><use id="abholTonne" href="#tonne" x="440" y="262" width="40" height="52" style="color:var(--black)"/><g class="lifter"><rect x="478" y="266" width="12" height="40" rx="3" fill="#8a909c"/><rect x="476" y="270" width="8" height="6" rx="2" fill="#5a5f6c"/><rect x="476" y="294" width="8" height="6" rx="2" fill="#5a5f6c"/></g></g></g>
+   <g id="abholGruppe"><g class="bin"><g class="tip"><use id="abholTonne" href="#tonne" x="440" y="262" width="40" height="52" style="color:var(--black)"/><g class="lifter"><rect x="478" y="266" width="12" height="40" rx="3" fill="#8a909c"/><rect x="476" y="270" width="8" height="6" rx="2" fill="#5a5f6c"/><rect x="476" y="294" width="8" height="6" rx="2" fill="#5a5f6c"/></g></g></g></g>
+   <!-- zweite Abholstelle (nur wenn zwei Tonnen dran sind, per Script) -->
+   <g id="stop1Tonne"></g>
    <!-- Müllauto -->
    <g class="truck">
     <ellipse cx="420" cy="404" rx="190" ry="10" fill="#000" opacity=".25"/>
@@ -327,7 +344,7 @@ h2{font-size:clamp(32px,6vw,44px)}
    </g>
    <!-- Müll, der aus der Tonne in die Schüttung fällt -->
    <clipPath id="trichter"><rect width="900" height="256"/></clipPath>
-   <g clip-path="url(#trichter)">
+   <g id="muellFall" clip-path="url(#trichter)">
     <g class="m r" style="animation-delay:0s"><g class="mf" transform="translate(500.4 232.2) scale(1.4)"><path d="M-5-1-2-5 3-4 5 0 3 4-1 5-5 3z" fill="#f6f3ea" stroke="#a9a293" stroke-width=".8" stroke-linejoin="round"/><path d="M-2-2 1 0-1 3M1-3 3 1" fill="none" stroke="#a9a293" stroke-width=".6"/></g></g>
     <g class="m l" style="animation-delay:.08s"><g class="mf" transform="translate(497.0 237.1) scale(1.4)"><path d="M0 5-6-2Q-3-1-1 0Q-1-5 2-7Q2-2 1 1Q4-1 7 0Q3 2 1 5z" fill="#f4d03f" stroke="#b8961c" stroke-width=".6" stroke-linejoin="round"/><path d="M-1 5h2v2h-2z" fill="#6b4a1e"/></g></g>
     <g class="m l" style="animation-delay:.16s"><g class="mf" transform="translate(503.8 227.2) scale(1.4)"><rect x="-3.5" y="-5.5" width="7" height="11" rx="1.4" fill="#d6332f"/><rect x="-3.5" y="-5.5" width="7" height="2.2" rx=".9" fill="#c9ced6"/><rect x="-1.8" y="-2" width="1.3" height="6" fill="#fff" opacity=".55"/></g></g>
@@ -337,6 +354,7 @@ h2{font-size:clamp(32px,6vw,44px)}
     <g class="m r" style="animation-delay:.56s"><g class="mf" transform="translate(501.5 230.5) scale(1.4)"><path d="M-5-4 4-5 5 3-4 4z" fill="#e4e1d8" stroke="#a9a293" stroke-width=".6"/><path d="M-3-2h5M-3 0h6M-3 2h4" stroke="#8d877a" stroke-width=".7"/></g></g>
     <g class="m r" style="animation-delay:.66s"><g class="mf" transform="translate(498.1 235.4) scale(1.4)"><path d="M-4-4h8l-1.2 8h-5.6z" fill="#fbfbfb" stroke="#b9c0cc" stroke-width=".6"/><rect x="-4.6" y="-5.2" width="9.2" height="1.6" rx=".6" fill="#9ec5e8"/><path d="M-3-1h6" stroke="#e85d75" stroke-width="1.2"/></g></g>
    </g>
+   <g id="stop1Muell"></g>
   </svg>
  </div>
  <div class="hero-foot">
@@ -467,18 +485,37 @@ const MUELL={
  blau:['zeitung','karton','papier','brief','karton','zeitung','brief','papier'],
  gruen:['dose','pet','joghurt','tetra','pet','dose','tetra','joghurt']
 };
-/* Vor jedem Haus stehen die Tonnen der nächsten Leerung; vor dem mittleren Haus holt das Müllauto ab */
+/* Vor jedem Haus stehen die Tonnen der nächsten Leerung; vor dem mittleren Haus holt das Müllauto ab.
+   Sind zwei Tonnen dran, hält das Müllauto an zwei Häusern und leert an jedem eine andere Tonne. */
 const HAEUSER=[112,300,652,815];
 function renderStrasse(n){
- const types=n?n.types:['schwarz'];
- document.getElementById('abholTonne').style.color=T[types[0]].c;
+ const types=n?n.types:['schwarz'],zwei=types.length>1;
+ const svg=document.getElementById('abholGruppe').ownerSVGElement;
+ svg.classList.toggle('zwei',zwei);
+ const s1=document.getElementById('stop1Tonne'),s1m=document.getElementById('stop1Muell');
+ s1.innerHTML='';s1m.innerHTML='';
  let h='';
  const tonne=(x,t)=>`<use href="#tonne" x="${x}" y="267" width="36" height="47" style="color:${T[t].c}"/>`;
- HAEUSER.forEach(x=>types.forEach((t,i)=>{h+=tonne(x-i*40,t)}));
- types.slice(1).forEach((t,i)=>{h+=tonne(398-i*40,t)});
+ const fuellen=(root,t)=>{const set=MUELL[t];root.querySelectorAll('.mf').forEach((g,i)=>{g.innerHTML=M[set[i%set.length]]})};
+ if(zwei){
+  /* 1. Halt: Haus links neben der Mitte leert types[0]; 2. Halt: mittleres Haus leert types[1] */
+  const [t1,t2]=types;
+  document.getElementById('abholTonne').style.color=T[t2].c;
+  HAEUSER.filter(x=>x!==300).forEach(x=>types.forEach((t,i)=>{h+=tonne(x-i*40,t)}));
+  h+=tonne(206,t2)+tonne(398,t1);
+  const b=document.getElementById('abholGruppe').cloneNode(true);b.removeAttribute('id');
+  b.querySelector('use').removeAttribute('id');b.querySelector('use').style.color=T[t1].c;
+  s1.setAttribute('transform','translate(-190 0)');s1.setAttribute('class','stop1');s1.appendChild(b);
+  const m=document.getElementById('muellFall').cloneNode(true);m.removeAttribute('id');
+  m.querySelectorAll('.m').forEach(g=>{g.style.animationDelay=(parseFloat(g.style.animationDelay)||0)-5.3+'s'});
+  s1m.setAttribute('transform','translate(-190 0)');s1m.appendChild(m);
+  fuellen(m,t1);fuellen(document.getElementById('muellFall'),t2);
+ }else{
+  document.getElementById('abholTonne').style.color=T[types[0]].c;
+  HAEUSER.forEach(x=>{h+=tonne(x,types[0])});
+  fuellen(document.getElementById('muellFall'),types[0]);
+ }
  document.getElementById('strasseTonnen').innerHTML=h;
- const set=MUELL[types[0]];
- document.querySelectorAll('.mf').forEach((g,i)=>{g.innerHTML=M[set[i%set.length]]});
 }
 function renderNext(){
  const items=ORDER.map(t=>({t,d:nextOf(t)})).filter(x=>x.d);
