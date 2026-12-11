@@ -185,7 +185,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .wrap{max-width:1000px;margin:0 auto}
 .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .nc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center}
+.nc .ncic{display:flex;flex:none;gap:2px;width:84px;justify-content:center}
 .nc svg{flex:none;width:44px;height:56px}
+.nc .ncic svg+svg{margin-left:-6px}
 .nc b{display:block;font-family:"Baloo 2";font-size:20px;line-height:1.1}
 .nc small{color:var(--soft);font-weight:700;font-size:14px}
 .nc .when{display:inline-block;margin-top:4px;font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--bg)}
@@ -599,10 +601,13 @@ function renderStrasse(n){
  document.getElementById('strasseTonnen').innerHTML=h;
 }
 function renderNext(){
- const items=ORDER.map(t=>({t,d:nextOf(t)})).filter(x=>x.d);
- document.getElementById('next').innerHTML=items.map(({t,d})=>{
+ /* Tonnen mit demselben nächsten Termin teilen sich eine Karte */
+ const gruppen=[];
+ ORDER.map(t=>({t,d:nextOf(t)})).filter(x=>x.d).forEach(x=>{const g=gruppen.find(g=>+g.d===+x.d);g?g.ts.push(x.t):gruppen.push({d:x.d,ts:[x.t]})});
+ gruppen.sort((a,b)=>a.d-b.d);
+ document.getElementById('next').innerHTML=gruppen.map(({d,ts})=>{
   const n=Math.round((d-today)/864e5);
-  return `<div class="nc">${icon(t)}<div><b>${T[t].name}</b><small>${T[t].sub}</small><br><span class="when ${n<=1?'soon':''}">${rel(d)} · ${fmt(d)}</span></div></div>`}).join('');
+  return `<div class="nc"><span class="ncic">${ts.map(t=>icon(t)).join('')}</span><div><b>${namen(ts)}</b><small>${ts.map(t=>T[t].sub).join(' + ')}</small><br><span class="when ${n<=1?'soon':''}">${rel(d)} · ${fmt(d)}</span></div></div>`}).join('');
  const h=document.getElementById('heroNext'),n=naechste();
  if(n)h.innerHTML=n.types.map(t=>icon(t,22)).join('')+`<span>${rel(n.d)}: ${namen(n.types)}</span>`;
  else h.textContent='Keine weiteren Termine hinterlegt';
