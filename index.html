@@ -163,6 +163,23 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 @keyframes igel{0%,25%{transform:translate(-44px,0);opacity:0}26%{transform:translate(-44px,0);opacity:1}30%{transform:translate(-80px,0)}34%,37%{transform:translate(-120px,0)}41%{transform:translate(-170px,0)}45%{transform:translate(-215px,0)}48%{transform:translate(-236px,0);opacity:1}49%,75%{transform:translate(-236px,0);opacity:0}76%{transform:translate(-236px,0);opacity:1}80%{transform:translate(-200px,0)}84%,87%{transform:translate(-150px,0)}91%{transform:translate(-100px,0)}95%{transform:translate(-60px,0)}98%{transform:translate(-44px,0);opacity:1}99%,100%{transform:translate(-44px,0);opacity:0}}
 @keyframes iblick{0%,75.9%{transform:scaleX(-1)}76%,100%{transform:scaleX(1)}}
 @keyframes schnueffeln{to{transform:scale(1.35)}}
+/* Weihnachtsmann mit Schlitten (Winter, nachts) */
+.santa{animation:santa 45s linear infinite;animation-delay:-2s}
+.santa-bob{animation:santabob 1.6s ease-in-out infinite alternate}
+@keyframes santa{0%{transform:translateX(-120px)}40.0%,100%{transform:translateX(1020px)}}
+@keyframes santabob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.renbein{transform-box:fill-box;transform-origin:50% 0;animation:kbein .3s ease-in-out infinite alternate}
+.geschenk{opacity:0;animation-duration:45s;animation-iteration-count:infinite;animation-delay:-2s;animation-timing-function:linear}
+@keyframes gs0{0%,8.53%{opacity:0;transform:translate(0,0)}8.58%{opacity:1;transform:translate(0,0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}11.28%{opacity:1;transform:translate(5px,65.2px)}11.38%,100%{opacity:0;transform:translate(5px,65.2px)}}
+.gs0{animation-name:gs0}
+@keyframes gs1{0%,14.96%{opacity:0;transform:translate(0,0)}15.01%{opacity:1;transform:translate(0,0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}17.71%{opacity:1;transform:translate(5px,47.6px)}17.81%,100%{opacity:0;transform:translate(5px,47.6px)}}
+.gs1{animation-name:gs1}
+@keyframes gs2{0%,21.38%{opacity:0;transform:translate(0,0)}21.43%{opacity:1;transform:translate(0,0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}24.13%{opacity:1;transform:translate(5px,58.3px)}24.23%,100%{opacity:0;transform:translate(5px,58.3px)}}
+.gs2{animation-name:gs2}
+@keyframes gs3{0%,27.39%{opacity:0;transform:translate(0,0)}27.44%{opacity:1;transform:translate(0,0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}30.14%{opacity:1;transform:translate(5px,70.7px)}30.24%,100%{opacity:0;transform:translate(5px,70.7px)}}
+.gs3{animation-name:gs3}
+@keyframes gs4{0%,33.42%{opacity:0;transform:translate(0,0)}33.47%{opacity:1;transform:translate(0,0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}36.17%{opacity:1;transform:translate(5px,62.0px)}36.27%,100%{opacity:0;transform:translate(5px,62.0px)}}
+.gs4{animation-name:gs4}
 .rauch{display:none}:root[data-jz=winter] .rauch,:root[data-jz=herbst] .rauch{display:inline}
 .puff{transform-box:fill-box;transform-origin:center;opacity:0;animation:rauch 4.8s ease-out infinite}
 @keyframes rauch{0%{transform:translate(0,0) scale(.4);opacity:0}10%{opacity:.85}100%{transform:translate(16px,-50px) scale(2.2);opacity:0}}
@@ -178,7 +195,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 @keyframes busch2{0%,46%,50%,75%,79%,100%{transform:rotate(0)}47%,76.5%{transform:rotate(1.8deg)}48.5%,77.8%{transform:rotate(-1.8deg)}}
 .busch{transform-box:fill-box;transform-origin:50% 100%;animation:busch 24s linear infinite}
 @keyframes busch{0%,2%,6%,46%,51%,54%,94%,99%,100%{transform:rotate(0)}3%,47.5%,52%,95.5%{transform:rotate(1.6deg)}4%,48.5%,53%,96.5%{transform:rotate(-1.6deg)}}
-@media (prefers-reduced-motion:reduce){.igel{display:none}.puff{animation:none;opacity:.5}.sternglow,.propeller,.flamme,.busch2,.bulb,.flocke,.laub,.katze,.kblick,.kgeh,.ksitz,.kbein,.kschwanz,.igel,.iblick,.inase,.busch,.eule,.eu-flug,.eu-sitz,.eflap,.augen,.truck,.bin,.tip,.wheel,.cloud,.lifter,.m,.zug,.flap,.vogel,.fl-flug,.fl-sitz,.wflap,.gw,.blink,.motte,.mflap{animation:none}.truck{transform:translateX(250px)}}
+@media (prefers-reduced-motion:reduce){.igel{display:none}.santa{display:none}.puff{animation:none;opacity:.5}.sternglow,.propeller,.flamme,.busch2,.bulb,.flocke,.laub,.katze,.kblick,.kgeh,.ksitz,.kbein,.kschwanz,.igel,.iblick,.inase,.busch,.eule,.eu-flug,.eu-sitz,.eflap,.augen,.truck,.bin,.tip,.wheel,.cloud,.lifter,.m,.zug,.flap,.vogel,.fl-flug,.fl-sitz,.wflap,.gw,.blink,.motte,.mflap{animation:none}.truck{transform:translateX(250px)}}
 
 /* Inhalt */
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
@@ -303,6 +320,15 @@ h2{font-size:clamp(32px,6vw,44px)}
     <path d="M-.9-9.6h1.8L0-7.6z" fill="#e0a030"/>
     <path d="M-2.2-.7v1M2.2-.7v1" stroke="#e0a030" stroke-width="1" stroke-linecap="round"/>
    </g></g></g>
+   <!-- Weihnachtsmann mit Schlitten verteilt Geschenke (Winter, nachts) -->
+   <g class="jz-winter"><g class="nacht">
+    <g class="geschenk gs0"><rect x="121.1" y="72.5" width="7" height="7" rx="1" fill="#d63b3b"/><path d="M124.6 72.5v7M121.1 76h7" stroke="#ffd23f" stroke-width="1.2"/><path d="M124.6 72.5q-2.6-2.6-3 0zM124.6 72.5q2.6-2.6 3 0z" fill="none" stroke="#ffd23f" stroke-width="1"/></g>
+    <g class="geschenk gs1"><rect x="304.4" y="72.5" width="7" height="7" rx="1" fill="#2f6fd0"/><path d="M307.9 72.5v7M304.4 76h7" stroke="#ffffff" stroke-width="1.2"/><path d="M307.9 72.5q-2.6-2.6-3 0zM307.9 72.5q2.6-2.6 3 0z" fill="none" stroke="#ffffff" stroke-width="1"/></g>
+    <g class="geschenk gs2"><rect x="487.3" y="72.5" width="7" height="7" rx="1" fill="#2e9e4f"/><path d="M490.8 72.5v7M487.3 76h7" stroke="#d63b3b" stroke-width="1.2"/><path d="M490.8 72.5q-2.6-2.6-3 0zM490.8 72.5q2.6-2.6 3 0z" fill="none" stroke="#d63b3b" stroke-width="1"/></g>
+    <g class="geschenk gs3"><rect x="658.4" y="72.5" width="7" height="7" rx="1" fill="#ffd23f"/><path d="M661.9 72.5v7M658.4 76h7" stroke="#d63b3b" stroke-width="1.2"/><path d="M661.9 72.5q-2.6-2.6-3 0zM661.9 72.5q2.6-2.6 3 0z" fill="none" stroke="#d63b3b" stroke-width="1"/></g>
+    <g class="geschenk gs4"><rect x="830.5" y="72.5" width="7" height="7" rx="1" fill="#b456d6"/><path d="M834.0 72.5v7M830.5 76h7" stroke="#ffffff" stroke-width="1.2"/><path d="M834.0 72.5q-2.6-2.6-3 0zM834.0 72.5q2.6-2.6 3 0z" fill="none" stroke="#ffffff" stroke-width="1"/></g>
+    <g class="santa"><g transform="translate(0 64) scale(1.3)"><g class="santa-bob"><path d="M6-8Q16-9 24-4M6-6Q20-5 38-4" stroke="#c8a24a" stroke-width=".7" fill="none"/><g transform="translate(24 0)"><path class="renbein" d="M-4 1.5v6" stroke="#6e4426" stroke-width="1.6" stroke-linecap="round"/><path class="renbein" style="animation-delay:-.3s" d="M-1.5 1.5v6" stroke="#8b5a34" stroke-width="1.6" stroke-linecap="round"/><path class="renbein" style="animation-delay:-.3s" d="M3.5 1.5v6" stroke="#6e4426" stroke-width="1.6" stroke-linecap="round"/><path class="renbein" d="M6 1.5v6" stroke="#8b5a34" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="1" cy="0" rx="7" ry="3.3" fill="#8b5a34"/><path d="M6 -1.5 9-6.5" stroke="#8b5a34" stroke-width="3" stroke-linecap="round"/><ellipse cx="10.6" cy="-7.2" rx="3" ry="2" fill="#8b5a34"/><path d="M9.4-8.8 8.4-13M8.9-11 6.8-12.4M10.6-9 11-13.2M10.8-11.4 12.8-12.6" stroke="#d9c39a" stroke-width=".9" stroke-linecap="round" fill="none"/><circle cx="10.6" cy="-7.8" r=".6" fill="#111"/><circle cx="13.4" cy="-6.8" r=".9" fill="#3a2414"/></g><g transform="translate(42 0)"><path class="renbein" d="M-4 1.5v6" stroke="#6e4426" stroke-width="1.6" stroke-linecap="round"/><path class="renbein" style="animation-delay:-.3s" d="M-1.5 1.5v6" stroke="#8b5a34" stroke-width="1.6" stroke-linecap="round"/><path class="renbein" style="animation-delay:-.3s" d="M3.5 1.5v6" stroke="#6e4426" stroke-width="1.6" stroke-linecap="round"/><path class="renbein" d="M6 1.5v6" stroke="#8b5a34" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="1" cy="0" rx="7" ry="3.3" fill="#8b5a34"/><path d="M6 -1.5 9-6.5" stroke="#8b5a34" stroke-width="3" stroke-linecap="round"/><ellipse cx="10.6" cy="-7.2" rx="3" ry="2" fill="#8b5a34"/><path d="M9.4-8.8 8.4-13M8.9-11 6.8-12.4M10.6-9 11-13.2M10.8-11.4 12.8-12.6" stroke="#d9c39a" stroke-width=".9" stroke-linecap="round" fill="none"/><circle cx="10.6" cy="-7.8" r=".6" fill="#111"/><circle cx="13.6" cy="-6.8" r="3.4" fill="url(#lampenGlow)"/><circle cx="13.6" cy="-6.8" r="1.4" fill="#ff3b30"/></g><ellipse cx="-13" cy="-7.5" rx="6.5" ry="6" fill="#8a5a2e"/><path d="M-15-13.5q2-3 4 0" stroke="#5e3b1c" stroke-width="1.2" fill="none"/><rect x="-17" y="-16" width="5" height="4" rx=".6" fill="#2e9e4f"/><rect x="-11" y="-17" width="4" height="5" rx=".6" fill="#ffd23f"/><circle cx="-2" cy="-8" r="5.5" fill="#d62828"/><rect x="-7.5" y="-6" width="11" height="1.8" fill="#2b2b2b"/><circle cx="-1" cy="-14.5" r="3.4" fill="#f5c9a3"/><path d="M-4.3-13.5Q-1-6 2.3-13.5Q-1-11 -4.3-13.5z" fill="#fff"/><path d="M-4.6-15.4Q-1-23 3-15.6z" fill="#d62828"/><circle cx="3.6" cy="-17" r="1.5" fill="#fff"/><rect x="-4.8" y="-16.4" width="8.2" height="1.8" rx=".9" fill="#fff"/><path d="M-20-4h18q5 0 7-7h3.5q-1.5 12-11 12h-17.5z" fill="#c62828"/><path d="M-19-2h17" stroke="#f2c14e" stroke-width="1"/><path d="M-21 4.5h24q5 0 6.5-4.5" stroke="#f2c14e" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-14 1v3.5M-2 1v3.5" stroke="#f2c14e" stroke-width="1"/></g></g></g>
+   </g></g>
    <path d="M0 250 Q220 220 450 245 T900 235 V320 H0z" fill="var(--grass)" opacity=".6"/>
    <!-- Häuser -->
    <use href="#haus" transform="translate(40 120) scale(.95)" style="--wall:#f6c89f;--roof:#c8492e"/>
