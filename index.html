@@ -164,12 +164,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 @keyframes iblick{0%,75.9%{transform:scaleX(-1)}76%,100%{transform:scaleX(1)}}
 @keyframes schnueffeln{to{transform:scale(1.35)}}
 /* Weihnachtsmann mit Schlitten (Winter, nachts) */
-.santa{animation:santa 80s linear infinite;animation-delay:-34s}
+.santa{animation:santa 80s linear infinite backwards;animation-delay:9s}
 .santa-bob{animation:santabob 1.6s ease-in-out infinite alternate}
 @keyframes santa{0%{transform:translateX(-120px)}22.5%,100%{transform:translateX(1020px)}}
 @keyframes santabob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
 .renbein{transform-box:fill-box;transform-origin:50% 0;animation:kbein .3s ease-in-out infinite alternate}
-.geschenk{opacity:0;animation-duration:80s;animation-iteration-count:infinite;animation-delay:-34s;animation-timing-function:linear}
+.geschenk{opacity:0;animation-duration:80s;animation-iteration-count:infinite;animation-delay:9s;animation-timing-function:linear}
 @keyframes gs0{0%,4.78%{opacity:0;transform:translate(0,0)}4.83%{opacity:1;transform:translate(0,0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}6.33%{opacity:1;transform:translate(5px,65.2px)}6.43%,100%{opacity:0;transform:translate(5px,65.2px)}}
 .gs0{animation-name:gs0}
 @keyframes gs1{0%,8.40%{opacity:0;transform:translate(0,0)}8.45%{opacity:1;transform:translate(0,0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}9.95%{opacity:1;transform:translate(5px,47.6px)}10.05%,100%{opacity:0;transform:translate(5px,47.6px)}}
