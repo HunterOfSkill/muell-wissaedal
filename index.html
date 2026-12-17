@@ -141,6 +141,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .sz{animation:szfarbe 6s linear infinite}
 @keyframes szfarbe{0%,100%{fill:#ff4d4d}20%{fill:#ffd23f}40%{fill:#4cd964}60%{fill:#4da3ff}80%{fill:#ff8ad1}}
 @media (prefers-reduced-motion:reduce){.sz{animation:none}}
+/* Sternschnuppe ganz weit weg (nur nachts) */
+.schnuppe{animation:schnuppe 19s linear infinite;animation-delay:3s;opacity:0}
+@keyframes schnuppe{0%{transform:translate(540px,16px);opacity:0}.6%{opacity:.95}4.2%{transform:translate(360px,52px);opacity:0}100%{transform:translate(360px,52px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.schnuppe{animation:none}}
 @keyframes funkeln{0%,100%{opacity:1}50%{opacity:.35}}
 .flocke{animation:schneeA 12s linear infinite}.flocke.sB{animation-name:schneeB}.flocke.sC{animation-name:schneeC}
 @keyframes schneeA{from{transform:translate(0,0)}to{transform:translate(34px,450px)}}
@@ -317,7 +321,7 @@ h2{font-size:clamp(32px,6vw,44px)}
 <header class="hero" id="start">
  <canvas id="schneeCanvas" aria-hidden="true"></canvas>
  <div class="hero-top">
-  <h1>Müll Wissädal<canvas id="titelSchnee" aria-hidden="true"></canvas><span id="adminVersion" hidden>V1</span></h1>
+  <h1>Müll Wissädal<canvas id="titelSchnee" aria-hidden="true"></canvas><span id="adminVersion" hidden>V47</span></h1>
   <p>Wiesental · 68753 Waghäusel</p>
  </div>
  <div class="scene" aria-hidden="true">
@@ -333,6 +337,8 @@ h2{font-size:clamp(32px,6vw,44px)}
 <g class="stars" fill="#fff"><circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="90" r="1.2"/><circle cx="230" cy="30" r="1.8"/><circle cx="320" cy="70" r="1.2"/><circle cx="390" cy="20" r="1.5"/><circle cx="470" cy="60" r="1.1"/><circle cx="540" cy="35" r="1.7"/><circle cx="620" cy="95" r="1.2"/><circle cx="690" cy="25" r="1.4"/><circle cx="840" cy="50" r="1.6"/><circle cx="880" cy="110" r="1.1"/><circle cx="20" cy="120" r="1.2"/><circle cx="280" cy="130" r="1"/><circle cx="600" cy="140" r="1.1"/></g>
    <mask id="mondmaske"><rect width="900" height="420" fill="#fff"/><circle cx="654" cy="71" r="30" fill="#000"/></mask>
    <circle class="sonne" cx="640" cy="80" r="34" fill="#ffd23f"/>
+   <!-- Sternschnuppe -->
+   <g class="nacht"><linearGradient id="schnuppeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="30" y2="-6"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient><g class="schnuppe"><path d="M0 0 30-6" stroke="url(#schnuppeGrad)" stroke-width="1.1" stroke-linecap="round"/><circle r="1" fill="#fff"/><circle r="2.6" fill="#fff" opacity=".25"/></g></g>
    <circle class="moonbite" cx="640" cy="80" r="34" fill="#f4f1e0" mask="url(#mondmaske)"/>
    <g class="cloud" fill="#fff" opacity=".85"><ellipse cx="120" cy="60" rx="60" ry="20"/><ellipse cx="150" cy="46" rx="36" ry="22"/></g>
    <g class="cloud" fill="#fff" opacity=".6" style="animation-delay:-22s"><ellipse cx="420" cy="100" rx="50" ry="16"/><ellipse cx="445" cy="88" rx="30" ry="18"/></g>
